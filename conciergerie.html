@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Les Madeleines de Mireille — Présentation Conciergerie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Great+Vibes&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --terracotta: #C4956A;
+      --turquoise:  #4AADBC;
+      --gold:       #C9A84C;
+      --gold-light: #E2C97E;
+      --navy:       #1B3A6B;
+      --cream:      #FAF6EF;
+      --cream-dark: #F0E8D8;
+      --charcoal:   #2C2C2C;
+      --stone:      #9E8B74;
+      --white:      #FFFFFF;
+      --ff-serif:   'Cormorant Garamond', Georgia, serif;
+      --ff-sans:    'Lato', sans-serif;
+      --ff-script:  'Great Vibes', cursive;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 10pt; }
+
+    body {
+      background: #b8b0a4;
+      font-family: var(--ff-sans);
+      color: var(--charcoal);
+    }
+
+    /* ── Barre impression ── */
+    .print-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      background: var(--navy);
+      padding: 0.7rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .print-bar p { color: rgba(250,246,239,0.80); font-size: 0.82rem; }
+    .print-btn {
+      background: var(--gold); color: var(--navy);
+      border: none; font-family: var(--ff-sans);
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.6rem 1.8rem; cursor: pointer;
+    }
+    .print-hint { color: rgba(250,246,239,0.50); font-size: 0.72rem; }
+
+    /* ── Pages wrapper ── */
+    .pages-wrapper {
+      margin-top: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10mm;
+      padding: 10mm 0 20mm;
+    }
+
+    /* ── Slide A4 paysage ── */
+    .slide {
+      width: 297mm;
+      height: 210mm;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 40px rgba(0,0,0,0.25);
+      display: flex;
+      flex-direction: column;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    /* ── Éléments communs ── */
+    .gold-bar {
+      width: 100%; height: 3px;
+      background: linear-gradient(to right, var(--gold), var(--terracotta), var(--gold));
+      flex-shrink: 0;
+    }
+    .gold-bar-thin {
+      width: 40mm; height: 1.5px;
+      background: linear-gradient(to right, var(--gold), var(--terracotta));
+      margin: 2mm 0 3mm;
+    }
+    .eyebrow {
+      font-family: var(--ff-sans);
+      font-size: 6pt;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      display: block;
+      margin-bottom: 1.5mm;
+    }
+    .eyebrow-light {
+      font-family: var(--ff-sans);
+      font-size: 6pt;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 1.5mm;
+    }
+
+    /* ════════════════════════════════════════════
+       SLIDE 1 — COUVERTURE
+    ════════════════════════════════════════════ */
+    .slide-cover {
+      flex-direction: row;
+    }
+
+    /* Colonne gauche : poster */
+    .cover-left {
+      position: relative;
+      width: 118mm;
+      flex-shrink: 0;
+    }
+    .cover-left img.poster {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+    }
+    .cover-left-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right,
+        rgba(27,58,107,0.05) 0%,
+        rgba(27,58,107,0.45) 100%
+      );
+    }
+
+    /* Colonne droite */
+    .cover-right {
+      flex: 1;
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10mm 10mm 8mm;
+    }
+
+    .cover-right-top {}
+
+    .cover-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5mm;
+      margin-bottom: 7mm;
+    }
+    .cover-logo-wrap img {
+      width: 22mm; height: 22mm;
+      object-fit: contain; border-radius: 50%;
+    }
+    .cover-logo-brand {
+      font-family: var(--ff-script);
+      font-size: 18pt;
+      color: var(--cream);
+      line-height: 1.1;
+    }
+    .cover-logo-sub {
+      font-family: var(--ff-sans);
+      font-size: 6pt;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(250,246,239,0.60);
+      display: block;
+      margin-top: 0.5mm;
+    }
+
+    .cover-headline {
+      font-family: var(--ff-serif);
+      font-size: 21pt;
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.2;
+      margin-bottom: 4mm;
+    }
+    .cover-headline em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .cover-tagline {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 9.5pt;
+      color: rgba(250,246,239,0.70);
+      line-height: 1.65;
+      margin-bottom: 6mm;
+    }
+
+    .cover-badges {
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+    }
+    .cover-badge {
+      display: flex;
+      align-items: center;
+      gap: 3mm;
+      font-family: var(--ff-sans);
+      font-size: 7pt;
+      color: rgba(250,246,239,0.75);
+    }
+    .cover-badge::before {
+      content: '';
+      display: inline-block;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .cover-bottom {
+      border-top: 1px solid rgba(201,168,76,0.25);
+      padding-top: 4mm;
+    }
+    .cover-bottom-text {
+      font-family: var(--ff-sans);
+      font-size: 6.5pt;
+      color: rgba(250,246,239,0.45);
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+    }
+
+    /* ════════════════════════════════════════════
+       SLIDE 2 — L'ESPRIT MIREILLE
+    ════════════════════════════════════════════ */
+    .slide-esprit {
+      flex-direction: column;
+    }
+
+    .slide-header {
+      background: var(--navy);
+      padding: 4.5mm 10mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .slide-header-brand {
+      font-family: var(--ff-script);
+      font-size: 13pt;
+      color: var(--cream);
+    }
+    .slide-header-num {
+      font-family: var(--ff-sans);
+      font-size: 6pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(250,246,239,0.45);
+    }
+
+    .slide-esprit-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 55mm 1fr;
+      gap: 0;
+    }
+
+    .esprit-left {
+      background: var(--cream-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 7mm 6mm;
+      gap: 4mm;
+      border-right: 1px solid rgba(196,149,106,0.25);
+    }
+
+    .esprit-left img {
+      width: 48mm; height: 48mm;
+      object-fit: contain;
+    }
+
+    .esprit-left-caption {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 9pt;
+      color: var(--navy);
+      text-align: center;
+      line-height: 1.5;
+    }
+    .esprit-left-sig {
+      font-family: var(--ff-script);
+      font-size: 15pt;
+      color: var(--terracotta);
+    }
+
+    .esprit-right {
+      padding: 7mm 9mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .esprit-title {
+      font-family: var(--ff-serif);
+      font-size: 19pt;
+      font-weight: 400;
+      color: var(--navy);
+      margin-bottom: 3mm;
+      line-height: 1.15;
+    }
+
+    .esprit-intro {
+      font-family: var(--ff-serif);
+      font-size: 9pt;
+      color: #4a3f35;
+      line-height: 1.75;
+      margin-bottom: 4mm;
+    }
+    .esprit-intro em { font-style: italic; color: var(--terracotta); }
+
+    .esprit-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm;
+    }
+
+    .esprit-card {
+      background: var(--white);
+      border: 1px solid rgba(196,149,106,0.22);
+      border-top: 2px solid var(--gold);
+      padding: 3.5mm 4mm;
+    }
+
+    .esprit-card-icon { font-size: 13pt; display: block; margin-bottom: 1.5mm; }
+    .esprit-card-title {
+      font-family: var(--ff-serif);
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 1mm;
+    }
+    .esprit-card-text {
+      font-family: var(--ff-sans);
+      font-size: 7pt;
+      color: var(--stone);
+      line-height: 1.5;
+    }
+
+    /* ════════════════════════════════════════════
+       SLIDE 3 — L'EXCELLENCE DES INGRÉDIENTS
+    ════════════════════════════════════════════ */
+    .slide-ingredients {
+      background: var(--navy);
+    }
+
+    .slide-ingredients .slide-header {
+      background: rgba(0,0,0,0.25);
+      border-bottom: 1px solid rgba(201,168,76,0.20);
+    }
+
+    .ingredients-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 6mm 10mm 5mm;
+    }
+
+    .ingredients-top {
+      text-align: center;
+      margin-bottom: 5mm;
+    }
+    .ingredients-title {
+      font-family: var(--ff-serif);
+      font-size: 18pt;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 1.5mm;
+    }
+    .ingredients-sub {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 8.5pt;
+      color: rgba(250,246,239,0.60);
+    }
+    .gold-bar-center {
+      width: 35mm; height: 1.5px;
+      background: linear-gradient(to right, var(--gold), var(--turquoise));
+      margin: 2mm auto 0;
+    }
+
+    .ingredients-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 3.5mm;
+      flex: 1;
+    }
+
+    .ing-card {
+      border: 1px solid rgba(201,168,76,0.22);
+      background: rgba(250,246,239,0.05);
+      padding: 3.5mm 3mm;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ing-icon { font-size: 14pt; display: block; margin-bottom: 2mm; line-height: 1; }
+    .ing-img {
+      width: 14mm; height: 10mm;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 2mm;
+    }
+    .ing-name {
+      font-family: var(--ff-serif);
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 1mm;
+      line-height: 1.3;
+    }
+    .ing-origin {
+      font-family: var(--ff-sans);
+      font-size: 6pt;
+      color: rgba(250,246,239,0.55);
+      line-height: 1.4;
+    }
+    .ing-label {
+      display: inline-block;
+      font-family: var(--ff-sans);
+      font-size: 5.5pt;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--gold);
+      padding: 0.5mm 2mm;
+      margin-top: 1.5mm;
+    }
+
+    .ingredients-mention {
+      text-align: center;
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 8.5pt;
+      color: rgba(250,246,239,0.45);
+      margin-top: 4mm;
+      padding-top: 3mm;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+
+    /* ════════════════════════════════════════════
+       SLIDE 4 — NOS ÉCRINS / OFFRES
+    ════════════════════════════════════════════ */
+    .slide-ecrins .slide-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .ecrin-col {
+      padding: 7mm 8mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ecrin-col-left {
+      border-right: 1px solid rgba(196,149,106,0.25);
+      background: var(--cream);
+    }
+
+    .ecrin-col-right {
+      background: var(--navy);
+    }
+
+    /* Badge format */
+    .ecrin-format-badge {
+      display: inline-block;
+      font-family: var(--ff-sans);
+      font-size: 6pt;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 1mm 3mm;
+      margin-bottom: 3mm;
+    }
+    .badge-craft {
+      background: var(--terracotta);
+      color: var(--white);
+    }
+    .badge-metal {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .ecrin-title {
+      font-family: var(--ff-serif);
+      font-size: 15pt;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 2mm;
+    }
+    .ecrin-title-dark { color: var(--navy); }
+    .ecrin-title-light { color: var(--cream); }
+
+    .ecrin-subtitle {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 8.5pt;
+      margin-bottom: 4mm;
+    }
+    .ecrin-subtitle-dark { color: var(--stone); }
+    .ecrin-subtitle-light { color: rgba(250,246,239,0.60); }
+
+    .ecrin-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+      margin-bottom: 5mm;
+      flex: 1;
+    }
+    .ecrin-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 2.5mm;
+      font-family: var(--ff-sans);
+      font-size: 7.5pt;
+      line-height: 1.5;
+    }
+    .ecrin-feature-dark { color: #4a3f35; }
+    .ecrin-feature-light { color: rgba(250,246,239,0.75); }
+    .ecrin-feature::before {
+      content: '◆';
+      font-size: 5pt;
+      flex-shrink: 0;
+      margin-top: 1.5pt;
+    }
+    .ecrin-feature-dark::before { color: var(--gold); }
+    .ecrin-feature-light::before { color: var(--gold-light); }
+
+    .ecrin-price-box {
+      border: 1px solid;
+      padding: 4mm 5mm;
+      text-align: center;
+    }
+    .ecrin-price-box-dark {
+      border-color: rgba(196,149,106,0.40);
+      background: var(--cream-dark);
+    }
+    .ecrin-price-box-light {
+      border-color: rgba(201,168,76,0.35);
+      background: rgba(201,168,76,0.08);
+    }
+
+    .ecrin-price-label {
+      font-family: var(--ff-sans);
+      font-size: 6pt;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 1.5mm;
+      display: block;
+    }
+    .ecrin-price-label-dark { color: var(--stone); }
+    .ecrin-price-label-light { color: rgba(250,246,239,0.55); }
+
+    .ecrin-price {
+      font-family: var(--ff-serif);
+      font-size: 20pt;
+      font-weight: 600;
+      line-height: 1;
+      display: block;
+    }
+    .ecrin-price-dark { color: var(--navy); }
+    .ecrin-price-light { color: var(--gold-light); }
+
+    .ecrin-price-note {
+      font-family: var(--ff-sans);
+      font-size: 6.5pt;
+      margin-top: 1mm;
+      display: block;
+    }
+    .ecrin-price-note-dark { color: var(--stone); }
+    .ecrin-price-note-light { color: rgba(250,246,239,0.50); }
+
+    .ecrin-min {
+      font-family: var(--ff-sans);
+      font-size: 6.5pt;
+      text-align: center;
+      margin-top: 2.5mm;
+    }
+    .ecrin-min-dark { color: var(--terracotta); }
+    .ecrin-min-light { color: rgba(250,246,239,0.45); }
+
+    /* ════════════════════════════════════════════
+       SLIDE 5 — CONTACT & LOGISTIQUE
+    ════════════════════════════════════════════ */
+    .slide-contact .slide-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .contact-left {
+      background: var(--cream-dark);
+      padding: 7mm 8mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid rgba(196,149,106,0.25);
+    }
+
+    .contact-right {
+      background: var(--navy);
+      padding: 7mm 8mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .contact-section-title {
+      font-family: var(--ff-serif);
+      font-size: 13pt;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4mm;
+    }
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 3.5mm;
+      flex: 1;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 3mm;
+      align-items: flex-start;
+    }
+    .contact-item-icon {
+      font-size: 11pt;
+      flex-shrink: 0;
+      line-height: 1.3;
+    }
+    .contact-item-body {}
+    .contact-item-label {
+      font-family: var(--ff-sans);
+      font-size: 6pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      display: block;
+      margin-bottom: 0.5mm;
+    }
+    .contact-item-text {
+      font-family: var(--ff-serif);
+      font-size: 8.5pt;
+      color: #4a3f35;
+      line-height: 1.6;
+    }
+    .contact-item-text strong { color: var(--navy); font-weight: 700; }
+
+    .contact-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4mm;
+      padding: 4mm 0 0;
+      border-top: 1px solid rgba(196,149,106,0.25);
+      margin-top: 4mm;
+    }
+    .contact-logo-wrap img {
+      width: 18mm; height: 18mm;
+      object-fit: contain; border-radius: 50%;
+    }
+    .contact-logo-text {}
+    .contact-logo-brand {
+      font-family: var(--ff-script);
+      font-size: 14pt;
+      color: var(--navy);
+      display: block;
+    }
+    .contact-logo-tagline {
+      font-family: var(--ff-sans);
+      font-size: 6pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+
+    /* Droite contact */
+    .contact-right-title {
+      font-family: var(--ff-serif);
+      font-size: 13pt;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 4mm;
+    }
+
+    .logistique-items {
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+      flex: 1;
+    }
+
+    .logistique-item {
+      display: flex;
+      gap: 3mm;
+      align-items: flex-start;
+      padding: 2.5mm 3mm;
+      border: 1px solid rgba(201,168,76,0.20);
+      background: rgba(250,246,239,0.04);
+    }
+    .logistique-icon { font-size: 11pt; flex-shrink: 0; }
+    .logistique-label {
+      font-family: var(--ff-sans);
+      font-size: 6pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      display: block;
+      margin-bottom: 0.5mm;
+    }
+    .logistique-text {
+      font-family: var(--ff-serif);
+      font-size: 8pt;
+      color: rgba(250,246,239,0.70);
+      line-height: 1.55;
+    }
+
+    .contact-right-cta {
+      margin-top: 4mm;
+      padding: 4mm 5mm;
+      background: var(--gold);
+      text-align: center;
+    }
+    .cta-main {
+      font-family: var(--ff-serif);
+      font-size: 10pt;
+      font-weight: 600;
+      color: var(--navy);
+      display: block;
+      margin-bottom: 1mm;
+    }
+    .cta-email {
+      font-family: var(--ff-sans);
+      font-size: 7.5pt;
+      color: var(--navy);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Pied de page commun ── */
+    .slide-footer {
+      background: var(--navy);
+      padding: 2mm 10mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .slide-footer span {
+      font-family: var(--ff-sans);
+      font-size: 5.5pt;
+      color: rgba(250,246,239,0.35);
+      letter-spacing: 0.08em;
+    }
+    .slide-footer .dot { color: var(--gold); }
+
+    .slide-footer-eng {
+      background: rgba(0,0,0,0.25);
+    }
+
+    /* ── Print ── */
+    @media print {
+      body { background: none; }
+      .print-bar { display: none; }
+      .pages-wrapper { margin-top: 0; padding: 0; gap: 0; }
+      .slide { box-shadow: none; margin: 0; }
+    }
+    @page { size: A4 landscape; margin: 0; }
+  </style>
+</head>
+<body>
+
+<div class="print-bar">
+  <p>Présentation B2B — <strong>Les Madeleines de Mireille</strong> · Conciergeries &amp; Hôtels · 5 slides A4 paysage</p>
+  <button class="print-btn" onclick="window.print()">⎙ Imprimer / Exporter en PDF</button>
+  <span class="print-hint">Chrome · Format A4 Paysage · Sans marges · Graphiques d'arrière-plan activés</span>
+</div>
+
+<div class="pages-wrapper">
+
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 1 — COUVERTURE
+══════════════════════════════════════════════════ -->
+<div class="slide slide-cover">
+
+  <!-- Poster gauche -->
+  <div class="cover-left">
+    <img src="images/hero-poster.jpg" alt="Mireille dans sa cuisine provençale" class="poster" />
+    <div class="cover-left-overlay"></div>
+  </div>
+
+  <!-- Contenu droite -->
+  <div class="cover-right">
+    <div class="cover-right-top">
+
+      <div class="cover-logo-wrap">
+        <img src="images/medallion-logo.png" alt="Logo Mireille" />
+        <div>
+          <span class="cover-logo-brand">Les Madeleines<br>de Mireille</span>
+          <span class="cover-logo-sub">Nice · Côte d'Azur</span>
+        </div>
+      </div>
+
+      <div class="gold-bar-thin"></div>
+
+      <h1 class="cover-headline">
+        Un <em>Welcome Pack</em><br>
+        d'exception pour vos<br>
+        résidents & hôtes
+      </h1>
+
+      <p class="cover-tagline">
+        Madeleines artisanales faites à la main à Nice,<br>
+        avec des ingrédients d'exception sourcés en Provence<br>
+        et sur la Riviera. Une attention sincère,<br>
+        un souvenir inoubliable.
+      </p>
+
+      <div class="cover-badges">
+        <span class="cover-badge">Fabrication artisanale — Nice, Côte d'Azur</span>
+        <span class="cover-badge">Ingrédients AOC · IGP · filières directes</span>
+        <span class="cover-badge">Livraison Nice — Menton — Monaco</span>
+        <span class="cover-badge">Commandes professionnelles sur mesure</span>
+      </div>
+    </div>
+
+    <div class="cover-bottom">
+      <span class="cover-bottom-text">
+        Présentation à l'attention des services de conciergerie &amp; hôtellerie de luxe · Côte d'Azur
+      </span>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 2 — L'ESPRIT MIREILLE
+══════════════════════════════════════════════════ -->
+<div class="slide slide-esprit">
+
+  <div class="gold-bar"></div>
+
+  <div class="slide-header">
+    <span class="slide-header-brand">Les Madeleines de Mireille</span>
+    <span class="slide-header-num">L'Esprit Mireille · 2 / 5</span>
+  </div>
+
+  <div class="slide-esprit-body">
+
+    <div class="esprit-left">
+      <img src="images/medallion-logo.png" alt="Mireille" />
+      <p class="esprit-left-caption">
+        « Une ancienne professeure<br>de cuisine niçoise<br>
+        qui mettait son cœur<br>dans chaque madeleine. »
+      </p>
+      <span class="esprit-left-sig">— Mireille</span>
+    </div>
+
+    <div class="esprit-right">
+      <div>
+        <span class="eyebrow">Le concept</span>
+        <h2 class="esprit-title">Offrez le goût<br>de la Riviera</h2>
+        <div class="gold-bar-thin"></div>
+        <p class="esprit-intro">
+          Vos hôtes arrivent après un long voyage. Ils découvrent un appartement ou une villa face à la mer.
+          Et sur la table, une boîte de madeleines de Mireille — chaudes si elles viennent du marché du matin,
+          ou soigneusement emballées dans leur écrin de papier kraft.<br><br>
+          Ce n'est pas un simple cadeau de bienvenue.
+          C'est <em>le goût de la Côte d'Azur</em>, fait à la main à quelques kilomètres,
+          par quelqu'un qui s'appelle vraiment Mireille.
+        </p>
+      </div>
+
+      <div class="esprit-cards">
+        <div class="esprit-card">
+          <span class="esprit-card-icon">🎁</span>
+          <p class="esprit-card-title">Welcome Pack clé en main</p>
+          <p class="esprit-card-text">Boîte prête à déposer à l'arrivée de vos hôtes. Carte personnalisée disponible.</p>
+        </div>
+        <div class="esprit-card">
+          <span class="esprit-card-icon">🏨</span>
+          <p class="esprit-card-title">Commandes professionnelles</p>
+          <p class="esprit-card-text">Volume, fréquence, formats sur mesure. Facturation mensuelle possible.</p>
+        </div>
+        <div class="esprit-card">
+          <span class="esprit-card-icon">🚗</span>
+          <p class="esprit-card-title">Livraison directe</p>
+          <p class="esprit-card-text">Nice — Menton — Monaco. Livraison en 24h sur commande passée la veille.</p>
+        </div>
+        <div class="esprit-card">
+          <span class="esprit-card-icon">✍️</span>
+          <p class="esprit-card-title">Message personnalisé</p>
+          <p class="esprit-card-text">Mot d'accueil à votre image inclus sur demande. Packaging soigné.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="gold-bar"></div>
+
+  <div class="slide-footer">
+    <span>Les Madeleines de Mireille — Artisan, Nice</span>
+    <span class="dot">◆</span>
+    <span>contact@madeleinesmireille.fr · @lesmadeleinesdemireille</span>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 3 — L'EXCELLENCE DES INGRÉDIENTS
+══════════════════════════════════════════════════ -->
+<div class="slide slide-ingredients">
+
+  <div class="gold-bar"></div>
+
+  <div class="slide-header">
+    <span class="slide-header-brand">Les Madeleines de Mireille</span>
+    <span class="slide-header-num">L'Excellence · 3 / 5</span>
+  </div>
+
+  <div class="ingredients-body">
+
+    <div class="ingredients-top">
+      <span class="eyebrow-light">Sourcing &amp; qualité</span>
+      <p class="ingredients-title">Des ingrédients qui ont une histoire</p>
+      <p class="ingredients-sub">Chaque ingrédient est choisi à la source — du producteur à la madeleine, en circuit court.</p>
+      <div class="gold-bar-center"></div>
+    </div>
+
+    <div class="ingredients-grid">
+
+      <div class="ing-card">
+        <span class="ing-icon">🧈</span>
+        <p class="ing-name">Beurre baratte AOP Isigny</p>
+        <p class="ing-origin">Coopérative Isigny Sainte-Mère<br>Normandie</p>
+        <span class="ing-label">AOP 1986</span>
+      </div>
+
+      <div class="ing-card">
+        <span class="ing-icon">🍋</span>
+        <p class="ing-name">Citron de Menton AOC</p>
+        <p class="ing-origin">Maison Gannac<br>Menton — 35 km</p>
+        <span class="ing-label">AOC</span>
+      </div>
+
+      <div class="ing-card">
+        <span class="ing-icon">🍯</span>
+        <p class="ing-name">Miel artisan</p>
+        <p class="ing-origin">Anthony Lucas — Miel06<br>Vence, Alpes-Maritimes</p>
+        <span class="ing-label">4,8 / 5</span>
+      </div>
+
+      <div class="ing-card">
+        <span class="ing-icon">🌸</span>
+        <p class="ing-name">Fleur d'oranger</p>
+        <p class="ing-origin">Coop. Nérolium<br>Vallauris — 20 min</p>
+        <span class="ing-label">Distillation traditionnelle</span>
+      </div>
+
+      <div class="ing-card">
+        <img src="images/amande-provence.png?v=3" alt="Amande" class="ing-img" />
+        <p class="ing-name">Amande de Provence</p>
+        <p class="ing-origin">L'Amandelier<br>William &amp; Géraldine Calvière</p>
+        <span class="ing-label">IGP en cours</span>
+      </div>
+
+      <div class="ing-card">
+        <span class="ing-icon">🌰</span>
+        <p class="ing-name">Noisette du Piémont</p>
+        <p class="ing-origin">Sélection Pariani<br>Langhe, Piémont</p>
+        <span class="ing-label">IGP Nocciola</span>
+      </div>
+
+      <div class="ing-card">
+        <span class="ing-icon">🥚</span>
+        <p class="ing-name">Œufs plein air</p>
+        <p class="ing-origin">La Plume Blanche<br>Vence, PACA</p>
+        <span class="ing-label">Plein air</span>
+      </div>
+
+      <div class="ing-card">
+        <img src="images/vanille-rhum.png?v=2" alt="Vanille" class="ing-img" />
+        <p class="ing-name">Vanille Bourbon</p>
+        <p class="ing-origin">Alsace Vanille<br>Madagascar — filière directe</p>
+        <span class="ing-label">200 arômes</span>
+      </div>
+
+      <div class="ing-card">
+        <img src="images/canne-sucre.png?v=2" alt="Rhum" class="ing-img" />
+        <p class="ing-name">Rhum Bielle</p>
+        <p class="ing-origin">Distillerie Bielle<br>Marie-Galante, 1769</p>
+        <span class="ing-label">AOC Guadeloupe</span>
+      </div>
+
+      <div class="ing-card" style="background:rgba(201,168,76,0.10); border-color:rgba(201,168,76,0.45);">
+        <span class="ing-icon">✋</span>
+        <p class="ing-name" style="color:var(--gold);">100 % fait main</p>
+        <p class="ing-origin" style="color:rgba(250,246,239,0.65);">Préparées la veille.<br>Sans conservateurs.</p>
+        <span class="ing-label" style="background:var(--terracotta);">Artisan Nice</span>
+      </div>
+
+    </div>
+
+    <p class="ingredients-mention">
+      « Parce que Mireille ne transigea jamais sur la qualité. »
+    </p>
+
+  </div>
+
+  <div class="slide-footer slide-footer-eng">
+    <span>Les Madeleines de Mireille — Artisan, Nice</span>
+    <span class="dot">◆</span>
+    <span>contact@madeleinesmireille.fr · @lesmadeleinesdemireille</span>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 4 — NOS ÉCRINS
+══════════════════════════════════════════════════ -->
+<div class="slide slide-ecrins">
+
+  <div class="gold-bar"></div>
+
+  <div class="slide-header">
+    <span class="slide-header-brand">Les Madeleines de Mireille</span>
+    <span class="slide-header-num">Nos Écrins · 4 / 5</span>
+  </div>
+
+  <div class="slide-body">
+
+    <!-- Boîte Craft -->
+    <div class="ecrin-col ecrin-col-left">
+      <span class="ecrin-format-badge badge-craft">Format Découverte</span>
+      <h3 class="ecrin-title ecrin-title-dark">La Boîte Kraft<br>"Goûter du Marchè"</h3>
+      <p class="ecrin-subtitle ecrin-subtitle-dark">Pour une arrivée chaleureuse, un cadeau du quotidien</p>
+
+      <ul class="ecrin-features">
+        <li class="ecrin-feature ecrin-feature-dark">6 madeleines — 1 saveur au choix ou assortiment</li>
+        <li class="ecrin-feature ecrin-feature-dark">Boîte kraft naturelle avec ruban terracotta</li>
+        <li class="ecrin-feature ecrin-feature-dark">Carte d'histoire "Mireille" incluse</li>
+        <li class="ecrin-feature ecrin-feature-dark">Idéal Welcome Pack résidence / appartement</li>
+        <li class="ecrin-feature ecrin-feature-dark">Personnalisable avec votre message d'accueil</li>
+        <li class="ecrin-feature ecrin-feature-dark">Fraîcheur garantie : préparées la veille</li>
+      </ul>
+
+      <div class="ecrin-price-box ecrin-price-box-dark">
+        <span class="ecrin-price-label ecrin-price-label-dark">Tarif professionnel unitaire</span>
+        <span class="ecrin-price ecrin-price-dark">[ À COMPLÉTER ] €</span>
+        <span class="ecrin-price-note ecrin-price-note-dark">TVA applicable · Remise volume disponible</span>
+      </div>
+      <p class="ecrin-min ecrin-min-dark">Commande minimum : [ X ] boîtes · Délai : 24h</p>
+    </div>
+
+    <!-- Boîte Métal -->
+    <div class="ecrin-col ecrin-col-right">
+      <span class="ecrin-format-badge badge-metal">Format Prestige</span>
+      <h3 class="ecrin-title ecrin-title-light">La Boîte Métal<br>"À Conserver"</h3>
+      <p class="ecrin-subtitle ecrin-subtitle-light">Pour une expérience premium, un souvenir de la Riviera</p>
+
+      <ul class="ecrin-features">
+        <li class="ecrin-feature ecrin-feature-light">12 madeleines — Boîte Découverte 6 saveurs × 2</li>
+        <li class="ecrin-feature ecrin-feature-light">Boîte métal illustrée collector — à conserver</li>
+        <li class="ecrin-feature ecrin-feature-light">Décor affiche vintage "Les Madeleines de Mireille"</li>
+        <li class="ecrin-feature ecrin-feature-light">Livret de dégustation &amp; histoire des ingrédients</li>
+        <li class="ecrin-feature ecrin-feature-light">Idéal cadeau hôte VIP, villa de luxe, suite hôtelière</li>
+        <li class="ecrin-feature ecrin-feature-light">Peut être réassortie avec nouvelles madeleines</li>
+      </ul>
+
+      <div class="ecrin-price-box ecrin-price-box-light">
+        <span class="ecrin-price-label ecrin-price-label-light">Tarif professionnel unitaire</span>
+        <span class="ecrin-price ecrin-price-light">[ À COMPLÉTER ] €</span>
+        <span class="ecrin-price-note ecrin-price-note-light">TVA applicable · Remise volume disponible</span>
+      </div>
+      <p class="ecrin-min ecrin-min-light">Commande minimum : [ X ] boîtes · Délai : 48h</p>
+    </div>
+
+  </div>
+
+  <div class="gold-bar"></div>
+
+  <div class="slide-footer">
+    <span>Les Madeleines de Mireille — Artisan, Nice</span>
+    <span class="dot">◆</span>
+    <span>contact@madeleinesmireille.fr · @lesmadeleinesdemireille</span>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════
+     SLIDE 5 — CONTACT & LOGISTIQUE
+══════════════════════════════════════════════════ -->
+<div class="slide slide-contact">
+
+  <div class="gold-bar"></div>
+
+  <div class="slide-header">
+    <span class="slide-header-brand">Les Madeleines de Mireille</span>
+    <span class="slide-header-num">Contact &amp; Logistique · 5 / 5</span>
+  </div>
+
+  <div class="slide-body">
+
+    <!-- Gauche : Contact -->
+    <div class="contact-left">
+      <div>
+        <span class="eyebrow">Nous contacter</span>
+        <p class="contact-section-title">Travaillons ensemble</p>
+        <div class="gold-bar-thin"></div>
+
+        <div class="contact-items">
+
+          <div class="contact-item">
+            <span class="contact-item-icon">📧</span>
+            <div class="contact-item-body">
+              <span class="contact-item-label">Email professionnel</span>
+              <p class="contact-item-text">
+                <strong>contact@madeleinesmireille.fr</strong><br>
+                Réponse sous 24h · Devis sur mesure
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-item-icon">📷</span>
+            <div class="contact-item-body">
+              <span class="contact-item-label">Instagram</span>
+              <p class="contact-item-text">
+                <strong>@lesmadeleinesdemireille</strong><br>
+                Suivez nos préparations &amp; actualités
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-item-icon">🏪</span>
+            <div class="contact-item-body">
+              <span class="contact-item-label">Retrouvez-nous au marché</span>
+              <p class="contact-item-text">
+                <strong>Cours Saleya, Vieux-Nice</strong><br>
+                Vendredi &amp; Samedi matin — dès 8h
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="contact-logo-wrap">
+        <img src="images/medallion-logo.png" alt="Logo" />
+        <div class="contact-logo-text">
+          <span class="contact-logo-brand">Les Madeleines de Mireille</span>
+          <span class="contact-logo-tagline">Nice · Côte d'Azur · Fait à la main</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Droite : Logistique -->
+    <div class="contact-right">
+      <div>
+        <span class="eyebrow-light">Organisation</span>
+        <p class="contact-right-title">Comment ça fonctionne</p>
+        <div class="gold-bar-thin" style="background:linear-gradient(to right,var(--gold),var(--turquoise));"></div>
+      </div>
+
+      <div class="logistique-items">
+
+        <div class="logistique-item">
+          <span class="logistique-icon">📋</span>
+          <div>
+            <span class="logistique-label">Passation de commande</span>
+            <p class="logistique-text">Par email ou téléphone, la veille pour le lendemain (boîte kraft) ou J-2 (boîte métal). Récurrence hebdomadaire possible.</p>
+          </div>
+        </div>
+
+        <div class="logistique-item">
+          <span class="logistique-icon">🚗</span>
+          <div>
+            <span class="logistique-label">Zone de livraison</span>
+            <p class="logistique-text">Nice · Cannes · Antibes · Menton · Monaco. Livraison directe à votre adresse ou point de retrait convenu.</p>
+          </div>
+        </div>
+
+        <div class="logistique-item">
+          <span class="logistique-icon">🧾</span>
+          <div>
+            <span class="logistique-label">Facturation &amp; tarifs</span>
+            <p class="logistique-text">Devis personnalisé selon volume. Remise dégressive à partir de [ X ] boîtes/mois. Facture mensuelle possible.</p>
+          </div>
+        </div>
+
+        <div class="logistique-item">
+          <span class="logistique-icon">✍️</span>
+          <div>
+            <span class="logistique-label">Personnalisation</span>
+            <p class="logistique-text">Carte de bienvenue à votre nom, message personnalisé par séjour. Mise en place d'un stock tampon sur accord.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="contact-right-cta">
+        <span class="cta-main">Prenons rendez-vous — goûtons ensemble</span>
+        <span class="cta-email">contact@madeleinesmireille.fr</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="gold-bar"></div>
+
+  <div class="slide-footer">
+    <span>© Les Madeleines de Mireille — Nice, Côte d'Azur</span>
+    <span class="dot">◆</span>
+    <span>Présentation confidentielle — Usage professionnel</span>
+  </div>
+
+</div>
+
+
+</div><!-- /pages-wrapper -->
+</body>
+</html>

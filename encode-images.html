@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Génération index.html avec images embarquées</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 900px; margin: 2rem auto; padding: 1rem; background: #FAF6EF; color: #1B3A6B; }
+  h1 { color: #1B3A6B; border-bottom: 2px solid #C9A84C; padding-bottom: 0.5rem; }
+  .step { background: white; border-radius: 8px; padding: 1.5rem; margin: 1rem 0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .step h2 { margin-top: 0; font-size: 1.1rem; }
+  .status { padding: 0.3rem 0.6rem; border-radius: 4px; font-size: 0.85rem; display: inline-block; margin: 0.3rem 0; }
+  .ok  { background: #d4edda; color: #155724; }
+  .err { background: #f8d7da; color: #721c24; }
+  .wait{ background: #fff3cd; color: #856404; }
+  button { padding: 0.7rem 1.5rem; background: #1B3A6B; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 1rem; margin: 0.5rem 0; }
+  button:hover { background: #C9A84C; }
+  button:disabled { background: #999; cursor: not-allowed; }
+  progress { width: 100%; height: 20px; margin: 0.5rem 0; }
+  #log { background: #1a1a1a; color: #0f0; padding: 1rem; border-radius: 4px; font-size: 0.8rem; max-height: 200px; overflow-y: auto; white-space: pre; }
+  .preview-grid { display: flex; gap: 1rem; flex-wrap: wrap; margin: 0.5rem 0; }
+  .preview-grid img { width: 80px; height: 80px; object-fit: cover; border-radius: 4px; border: 1px solid #ddd; }
+  a.download-btn { display: inline-block; padding: 0.7rem 1.5rem; background: #2a7d2a; color: white; border-radius: 6px; text-decoration: none; font-size: 1rem; margin: 0.5rem 0; }
+  a.download-btn:hover { background: #C9A84C; }
+</style>
+</head>
+<body>
+
+<h1>🧈 Générateur index.html — Images embarquées</h1>
+<p>Cet outil récupère le fichier <code>index.html</code> du projet, y intègre toutes les images en <strong>JPEG base64</strong> (compressé à 82%), et propose le téléchargement du fichier final prêt à déployer.</p>
+
+<div class="step">
+  <h2>Étape 1 — Chargement des images</h2>
+  <div id="img-statuses"></div>
+  <div class="preview-grid" id="previews"></div>
+</div>
+
+<div class="step">
+  <h2>Étape 2 — Génération du HTML</h2>
+  <button id="btn-generate" onclick="generate()" disabled>⚙️ Générer index.html avec images embarquées</button>
+  <progress id="prog" value="0" max="100" style="display:none"></progress>
+</div>
+
+<div class="step" id="step-download" style="display:none">
+  <h2>Étape 3 — Téléchargement</h2>
+  <p>Téléchargez le fichier et <strong>remplacez</strong> le <code>index.html</code> dans votre projet Genspark, puis republiez.</p>
+  <a id="download-link" class="download-btn" download="index.html">⬇️ Télécharger index.html (images embarquées)</a>
+  <div id="final-log"></div>
+</div>
+
+<h3>Journal :</h3>
+<div id="log">En attente...</div>
+
+<script>
+const IMAGES = [
+  { id:'hero',      src:'images/hero-poster.jpg',    maxPx:1400, quality:0.82, mime:'image/jpeg' },
+  { id:'medallion', src:'images/medallion-logo.png', maxPx:480,  quality:0.90, mime:'image/jpeg' },
+  { id:'amande',    src:'images/amande-provence.png',maxPx:400,  quality:0.85, mime:'image/jpeg' },
+  { id:'vanille',   src:'images/vanille-rhum.png',   maxPx:400,  quality:0.85, mime:'image/jpeg' },
+  { id:'canne',     src:'images/canne-sucre.png',    maxPx:400,  quality:0.85, mime:'image/jpeg' },
+];
+
+const log = t => { const el=document.getElementById('log'); el.textContent += '\n'+t; el.scrollTop=el.scrollHeight; };
+const dataURIs = {};
+
+function compressToDataURI(src, maxPx, quality, mime) {
+  return fetch(src+'?t='+Date.now())
+    .then(r => { if(!r.ok) throw new Error('HTTP '+r.status+' pour '+src); return r.blob(); })
+    .then(blob => new Promise((res,rej)=>{
+      const img = new Image();
+      const url = URL.createObjectURL(blob);
+      img.onload = () => {
+        URL.revokeObjectURL(url);
+        const canvas = document.createElement('canvas');
+        let w=img.naturalWidth, h=img.naturalHeight;
+        if(w>maxPx||h>maxPx){
+          if(w>=h){h=Math.round(h*maxPx/w);w=maxPx;}
+          else{w=Math.round(w*maxPx/h);h=maxPx;}
+        }
+        canvas.width=w; canvas.height=h;
+        const ctx=canvas.getContext('2d');
+        // Fond blanc pour les PNG transparents
+        ctx.fillStyle='#FFFFFF'; ctx.fillRect(0,0,w,h);
+        ctx.drawImage(img,0,0,w,h);
+        res(canvas.toDataURL(mime, quality));
+      };
+      img.onerror=()=>{ URL.revokeObjectURL(url); rej(new Error('Impossible de décoder '+src)); };
+      img.src=url;
+    }));
+}
+
+// Lancer le chargement au démarrage
+window.addEventListener('load', () => {
+  log('Chargement des images...');
+  const statusDiv = document.getElementById('img-statuses');
+  const previewDiv = document.getElementById('previews');
+
+  const promises = IMAGES.map(img => {
+    const span = document.createElement('span');
+    span.className='status wait';
+    span.id='st-'+img.id;
+    span.textContent='⏳ '+img.src;
+    statusDiv.appendChild(span);
+    statusDiv.appendChild(document.createElement('br'));
+
+    return compressToDataURI(img.src, img.maxPx, img.quality, img.mime)
+      .then(dataUri => {
+        dataURIs[img.id]=dataUri;
+        const kb=Math.round(dataUri.length*0.75/1024);
+        span.className='status ok';
+        span.textContent='✅ '+img.src+' → '+kb+' Ko';
+        log('✅ '+img.src+' compressé : '+kb+' Ko');
+
+        // Aperçu
+        const imgEl=document.createElement('img');
+        imgEl.src=dataUri;
+        imgEl.title=img.src;
+        previewDiv.appendChild(imgEl);
+      })
+      .catch(err => {
+        span.className='status err';
+        span.textContent='❌ '+img.src+' — '+err.message;
+        log('❌ ERREUR '+img.src+' : '+err.message);
+      });
+  });
+
+  Promise.all(promises).then(() => {
+    const ok = Object.keys(dataURIs).length;
+    log('\n'+ok+'/'+IMAGES.length+' images chargées. Prêt à générer.');
+    if(ok > 0) document.getElementById('btn-generate').disabled=false;
+  });
+});
+
+async function generate() {
+  log('\nChargement du fichier index.html...');
+  document.getElementById('btn-generate').disabled=true;
+  const prog=document.getElementById('prog');
+  prog.style.display='block';
+  prog.value=10;
+
+  let html;
+  try {
+    const r = await fetch('index.html?t='+Date.now());
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    html = await r.text();
+    log('✅ index.html chargé ('+Math.round(html.length/1024)+' Ko)');
+  } catch(e) {
+    log('❌ Impossible de charger index.html : '+e.message);
+    document.getElementById('btn-generate').disabled=false;
+    return;
+  }
+  prog.value=30;
+
+  // Remplacements des src par data URIs
+  const replacements = [
+    { id:'hero',      patterns:[/src="images\/hero-poster\.jpg[^"]*"/g] },
+    { id:'medallion', patterns:[/src="images\/medallion-logo\.png[^"]*"/g] },
+    { id:'amande',    patterns:[/src="images\/amande-provence\.png[^"]*"/g] },
+    { id:'vanille',   patterns:[/src="images\/vanille-rhum\.png[^"]*"/g] },
+    { id:'canne',     patterns:[/src="images\/canne-sucre\.png[^"]*"/g] },
+  ];
+
+  let totalReplaced=0;
+  replacements.forEach(rep => {
+    if(!dataURIs[rep.id]) return;
+    rep.patterns.forEach(pat => {
+      const before=html.length;
+      html=html.replace(pat, 'src="'+dataURIs[rep.id]+'"');
+      const matches=(before===html.length)?0:'plusieurs';
+      log('🔄 Remplacement '+rep.id+' : OK');
+      totalReplaced++;
+    });
+  });
+
+  // Remplacer aussi les preload links
+  html = html.replace(/<link rel="preload" href="images\/[^"]*" as="image"[^>]*>/g, '');
+  log('🔄 Preload links supprimés');
+
+  prog.value=80;
+  log('\n✅ '+totalReplaced+' remplacements effectués');
+  log('📄 Taille finale : '+Math.round(html.length/1024)+' Ko');
+
+  // Créer le fichier téléchargeable
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const link=document.getElementById('download-link');
+  link.href=url;
+
+  document.getElementById('step-download').style.display='block';
+  document.getElementById('final-log').innerHTML=
+    '<span class="status ok">✅ Fichier prêt — '+Math.round(blob.size/1024)+' Ko</span>';
+  prog.value=100;
+  log('\n🎉 TERMINÉ ! Téléchargez le fichier ci-dessus.');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Compression images — Les Madeleines de Mireille</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 800px; margin: 2rem auto; padding: 1rem; background: #FAF6EF; color: #1B3A6B; }
+  h1 { color: #1B3A6B; }
+  .card { background: white; border-radius: 8px; padding: 1.5rem; margin: 1rem 0; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+  canvas { max-width: 200px; border-radius: 8px; border: 1px solid #ccc; }
+  .btn { display: inline-block; margin: 0.5rem 0.5rem 0 0; padding: 0.6rem 1.2rem; background: #1B3A6B; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 0.9rem; text-decoration: none; }
+  .btn:hover { background: #C9A84C; }
+  .size { font-size: 0.85rem; color: #666; margin-top: 0.4rem; }
+  .status { font-weight: bold; color: #2a9d2a; }
+  .row { display: flex; gap: 1.5rem; align-items: flex-start; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<h1>🧈 Compression images — Les Madeleines de Mireille</h1>
+<p>Cet outil compresse les images PNG lourdes en JPEG optimisé. Cliquez sur "Télécharger" pour chaque image, puis remplacez les fichiers dans le dossier <code>images/</code> du projet.</p>
+
+<div id="cards"></div>
+
+<script>
+const images = [
+  { src: 'images/medallion-logo.png', name: 'medallion-logo.jpg', maxSize: 500, quality: 0.88, label: 'Logo Médaillon' },
+  { src: 'images/vanille-rhum.png',   name: 'vanille-rhum.jpg',   maxSize: 400, quality: 0.85, label: 'Vanille & Rhum' },
+  { src: 'images/amande-provence.png',name: 'amande-provence.jpg',maxSize: 400, quality: 0.85, label: 'Amande de Provence' },
+  { src: 'images/canne-sucre.png',    name: 'canne-sucre.jpg',    maxSize: 400, quality: 0.85, label: 'Canne à Sucre' },
+  { src: 'images/hero-poster.jpg',    name: 'hero-poster.jpg',    maxSize: 1200, quality: 0.82, label: 'Affiche Hero' }
+];
+
+const container = document.getElementById('cards');
+
+images.forEach(function(img) {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <h3>${img.label}</h3>
+    <div class="row">
+      <div>
+        <canvas id="canvas-${img.name.replace(/\./g,'-')}" width="200" height="200"></canvas>
+      </div>
+      <div>
+        <p class="size" id="size-${img.name.replace(/\./g,'-')}">Chargement...</p>
+        <p class="status" id="status-${img.name.replace(/\./g,'-')}"></p>
+        <a class="btn" id="dl-${img.name.replace(/\./g,'-')}" style="display:none">⬇️ Télécharger ${img.name}</a>
+      </div>
+    </div>
+  `;
+  container.appendChild(card);
+
+  const tempImg = new Image();
+  const canvasId = 'canvas-' + img.name.replace(/\./g,'-');
+  const sizeId   = 'size-'   + img.name.replace(/\./g,'-');
+  const statusId = 'status-' + img.name.replace(/\./g,'-');
+  const dlId     = 'dl-'     + img.name.replace(/\./g,'-');
+
+  tempImg.onload = function() {
+    const canvas = document.getElementById(canvasId);
+    let w = tempImg.naturalWidth;
+    let h = tempImg.naturalHeight;
+    const ratio = w / h;
+
+    if (w > img.maxSize || h > img.maxSize) {
+      if (w >= h) { h = Math.round(img.maxSize / ratio); w = img.maxSize; }
+      else        { w = Math.round(img.maxSize * ratio); h = img.maxSize; }
+    }
+
+    canvas.width  = w;
+    canvas.height = h;
+    canvas.style.maxWidth  = '200px';
+    canvas.style.maxHeight = '200px';
+
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(tempImg, 0, 0, w, h);
+    const dataUrl = canvas.toDataURL('image/jpeg', img.quality);
+
+    // Calcul taille approximative
+    const bytes = Math.round((dataUrl.length - 22) * 0.75);
+    const ko = Math.round(bytes / 1024);
+
+    document.getElementById(sizeId).textContent   = `Taille compressée : ~${ko} Ko (${w}×${h}px)`;
+    document.getElementById(statusId).textContent = ko < 300 ? '✅ Optimisé' : '⚠️ Encore lourd';
+
+    const dlLink = document.getElementById(dlId);
+    dlLink.href     = dataUrl;
+    dlLink.download = img.name;
+    dlLink.style.display = 'inline-block';
+  };
+
+  tempImg.onerror = function() {
+    document.getElementById(sizeId).textContent = '❌ Image non trouvée : ' + img.src;
+  };
+
+  tempImg.src = img.src + '?t=' + Date.now();
+});
+</script>
+</body>
+</html>

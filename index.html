@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Les Madeleines de Mireille — Madeleines artisanales faites à la main à Nice, Côte d'Azur. Ingrédients d'exception, recettes transmises de génération en génération." />
+  <meta name="keywords" content="madeleines artisanales, Nice, Côte d'Azur, pâtisserie artisanale, citron de Menton, beurre AOP Isigny" />
+  <title>Les Madeleines de Mireille — Nice, Côte d'Azur</title>
+
+  <!-- Canonical — à mettre à jour avec l'URL définitive -->
+  <link rel="canonical" href="https://lesmadeleinesdemireille.fr/" />
+
+  <!-- Open Graph (WhatsApp, LinkedIn, Facebook) -->
+  <meta property="og:type"        content="website" />
+  <meta property="og:locale"      content="fr_FR" />
+  <meta property="og:site_name"   content="Les Madeleines de Mireille" />
+  <meta property="og:title"       content="Les Madeleines de Mireille — Nice, Côte d'Azur" />
+  <meta property="og:description" content="Madeleines artisanales faites à la main sur la Côte d'Azur. Ingrédients d'exception : citron de Menton, fleur d'oranger de Grasse, vanille Bourbon." />
+  <meta property="og:url"         content="https://lesmadeleinesdemireille.fr/" />
+  <meta property="og:image"       content="https://lesmadeleinesdemireille.fr/images/hero-poster.jpg" />
+  <meta property="og:image:width"  content="1400" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt"    content="Les Madeleines de Mireille — Madeleines artisanales Côte d'Azur" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="Les Madeleines de Mireille — Nice, Côte d'Azur" />
+  <meta name="twitter:description" content="Madeleines artisanales faites à la main sur la Côte d'Azur. Ingrédients d'exception." />
+  <meta name="twitter:image"       content="https://lesmadeleinesdemireille.fr/images/hero-poster.jpg" />
+
+  <!-- Schema.org — Données structurées pour Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Les Madeleines de Mireille",
+    "description": "Madeleines artisanales faites à la main à Nice, Côte d'Azur. Ingrédients d'exception : citron de Menton IGP, fleur d'oranger de Grasse, vanille Bourbon de Madagascar.",
+    "url": "https://lesmadeleinesdemireille.fr",
+    "email": "lesmadeleinesdemireille@gmail.com",
+    "image": "https://lesmadeleinesdemireille.fr/images/medallion-logo.jpg",
+    "logo": "https://lesmadeleinesdemireille.fr/images/medallion-logo.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Nice",
+      "addressRegion": "Alpes-Maritimes",
+      "postalCode": "06000",
+      "addressCountry": "FR"
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Nice" },
+      { "@type": "City", "name": "Marseille" }
+    ],
+    "servesCuisine": "Pâtisserie française artisanale",
+    "priceRange": "€€",
+    "sameAs": [
+      "https://instagram.com/lesmadeleinesdemireille"
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Nos Saveurs",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Madeleine Citron de Menton" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Madeleine Fleur d'Oranger de Grasse" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Madeleine Amande de Provence IGP" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Madeleine Vanille Bourbon & Rhum Bielle" } }
+      ]
+    }
+  }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Great+Vibes&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <!-- Préchargement des images critiques -->
+  <link rel="preload" href="images/hero-poster.webp" as="image" type="image/webp" fetchpriority="high" />
+  <link rel="preload" href="images/medallion-logo.webp" as="image" type="image/webp" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       NAV
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <nav id="main-nav" aria-label="Navigation principale">
+    <ul class="nav-links" id="nav-links" role="list">
+      <li><a href="#histoire">L'Histoire</a></li>
+      <li><a href="#saveurs">Nos Saveurs</a></li>
+      <li><a href="#engagements">Nos Engagements</a></li>
+      <li><a href="#ecrins">Nos Écrins</a></li>
+      <li><a href="#trouver">Nous Trouver</a></li>
+      <li class="nav-partenaires"><a href="partenaires.html">Partenaires</a></li>
+      <li><a href="mailto:lesmadeleinesdemireille@gmail.com">Contact</a></li>
+    </ul>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       SECTION 1 — HERO
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <section id="hero" aria-label="Bienvenue chez Les Madeleines de Mireille">
+    <div class="hero-bg" id="hero-bg">
+          <picture>
+            <source srcset="images/hero-poster.webp" type="image/webp">
+            <img
+              src="images/hero-poster.jpg"
+              alt="Affiche vintage de Mireille préparant ses madeleines dans sa cuisine provençale avec vue sur la Méditerranée"
+              id="hero-img"
+              fetchpriority="high"
+              loading="eager"
+              decoding="sync"
+            />
+          </picture>
+        </div>
+
+    <div class="hero-content">
+      <h1 class="hero-title">Les Madeleines<br>de Mireille</h1>
+      <p class="hero-subtitle">Madeleines artisanales &mdash; Côte d'Azur</p>
+      <a href="#saveurs" class="hero-cta" aria-label="Découvrir nos saveurs de madeleines artisanales">Découvrir nos saveurs</a>
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <span>Découvrir</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       SECTION 2 — L'HISTOIRE
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <section id="histoire" aria-labelledby="histoire-title">
+    <div class="section-inner">
+      <div class="histoire-grid">
+
+        <!-- Left: Medallion Logo -->
+        <div class="histoire-logo-col reveal">
+          <div class="medallion-wrap">
+            <picture>
+              <source srcset="images/medallion-logo.webp" type="image/webp">
+              <img
+                src="images/medallion-logo.jpg"
+                alt="Médaillon portrait de Mireille avec ses madeleines — logo Les Madeleines de Mireille"
+                width="380"
+                height="380"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+          </div>
+        </div>
+
+        <!-- Right: Story text -->
+        <div class="histoire-text-col reveal reveal-delay-2">
+          <span class="section-label">Notre histoire</span>
+          <h2 class="section-title" id="histoire-title">Une histoire vraie</h2>
+          <div class="title-ornament" aria-hidden="true"></div>
+
+          <div class="histoire-body">
+            <p class="histoire-accroche"><em>Oh, c'est qui cette Mireille&nbsp;?</em></p>
+
+            <p>
+              Mireille, c'est notre mère — à mon frère Vincent et à moi.<br>
+              Mireille, c'est la grand-mère de nos enfants.<br>
+              Mireille, c'est une ancienne professeure de cuisine qui apprenait à faire des madeleines à ses élèves.
+            </p>
+
+            <p>
+              Mireille, c'est cette maman qui préparait le goûter du mercredi après-midi, pour qu'on fasse une pause dans nos jeux avec les copains.<br>
+              Mireille, c'est cette odeur de madeleine qui embaumait la maison, débordait dans la rue, et finissait par attirer le voisin.<br>
+              Mireille, c'est des recettes écrites à la main dans un petit cahier, avec des titres tracés au normographe.
+            </p>
+
+            <p>
+              Mireille, c'est les vacances à enfiler un tablier trop grand, à monter sur un tabouret pour être à la hauteur du saladier.<br>
+              <span class="histoire-indent">C'est tremper le doigt dans la pâte.</span><br>
+              <span class="histoire-indent">C'est lécher la cuillère sous le regard paternel complice d'Alain.</span><br>
+              <span class="histoire-indent">C'est attendre la cuisson en allant faire un tour de vélo.</span><br>
+              <span class="histoire-indent">C'est le droit d'y goûter — si on s'est lavé les mains.</span>
+            </p>
+
+            <p>
+              Mireille, c'est un sourire sur un visage qui te demande doucement&nbsp;:
+            </p>
+
+            <p class="histoire-finale"><em>Alors&nbsp;? Elles sont bonnes, ces madeleines&nbsp;?</em></p>
+          </div>
+
+          <span class="histoire-signature" aria-label="Signé Mireille">— Mireille</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       SECTION 3 — NOS SAVEURS
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <section id="saveurs" aria-labelledby="saveurs-title">
+    <div class="section-inner">
+
+      <span class="section-label">La sélection du moment</span>
+      <h2 class="section-title" id="saveurs-title">La Boîte Découverte — 6 Saveurs</h2>
+      <div class="title-ornament" aria-hidden="true"></div>
+      <p class="saveurs-subtitle">Six madeleines, six terroirs, une seule conviction : la qualité du geste.</p>
+
+      <div class="saveurs-grid" role="list" aria-label="Nos six saveurs de madeleines">
+
+        <!-- Card 1 -->
+        <article class="saveur-card reveal" role="listitem">
+          <span class="saveur-emoji" aria-hidden="true">🍋</span>
+          <h3 class="saveur-name">Nature — Citron de Menton</h3>
+          <span class="saveur-badge">AOC</span>
+          <p class="saveur-desc">La recette originale. Zeste frais, beurre noisette.</p>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="saveur-card reveal reveal-delay-1" role="listitem">
+          <span class="saveur-emoji" aria-hidden="true">🌸</span>
+          <h3 class="saveur-name">Fleur d'Oranger</h3>
+          <span class="saveur-badge">Grasse · Vallauris</span>
+          <p class="saveur-desc">Distillée à Vallauris, à deux pas de Grasse.</p>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="saveur-card reveal reveal-delay-2" role="listitem">
+          <picture><source srcset="images/amande-provence.webp" type="image/webp"><img src="images/amande-provence.png" alt="Amande de Provence" class="saveur-img" loading="eager" /></picture>
+          <h3 class="saveur-name">Amande de Provence</h3>
+          <span class="saveur-badge">IGP Provence</span>
+          <p class="saveur-desc">IGP Provence. Douce et profonde.</p>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="saveur-card reveal" role="listitem">
+          <span class="saveur-emoji" aria-hidden="true">🌰</span>
+          <h3 class="saveur-name">Noisette du Piémont</h3>
+          <span class="saveur-badge">IGP · Tonda Gentile</span>
+          <p class="saveur-desc">La meilleure noisette du monde.</p>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="saveur-card reveal reveal-delay-1" role="listitem">
+          <picture><source srcset="images/vanille-rhum.webp" type="image/webp"><img src="images/vanille-rhum.jpg" alt="Gousses de vanille Bourbon" class="saveur-img" loading="eager" /></picture>
+          <h3 class="saveur-name">Vanille & Rhum</h3>
+          <span class="saveur-badge">Bourbon · Madagascar</span>
+          <p class="saveur-desc">Bourbon de Madagascar. Rhum Bielle, Marie-Galante.</p>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="saveur-card reveal reveal-delay-2" role="listitem">
+          <span class="saveur-emoji" aria-hidden="true">🌿</span>
+          <h3 class="saveur-name">Nature Pure</h3>
+          <span class="saveur-badge">La signature</span>
+          <p class="saveur-desc">La signature. Quatre ingrédients. Rien de plus.</p>
+        </article>
+
+      </div>
+
+      <p class="saveurs-note reveal">
+        Toutes nos madeleines sont préparées la veille pour le lendemain. Sans conservateurs, sans additifs.
+      </p>
+
+    </div>
+  </section>
+
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       SECTION 4 — NOS ENGAGEMENTS
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <section id="engagements" aria-labelledby="eng-title">
+    <div class="section-inner">
+
+      <span class="section-label">Sourcing & qualité</span>
+      <h2 class="section-title" id="eng-title">Des ingrédients qui ont une histoire</h2>
+      <div class="title-ornament" aria-hidden="true"></div>
+      <p class="eng-subtitle">Chaque ingrédient est choisi à la source, avec soin et conviction.</p>
+
+      <div class="engagements-grid" role="list" aria-label="Nos engagements qualité">
+
+        <article class="eng-card reveal" role="listitem" data-modal="beurre" tabindex="0" aria-label="En savoir plus sur le Beurre baratte AOP Isigny">
+          <span class="eng-icon" aria-hidden="true">🧈</span>
+          <h3 class="eng-name">Beurre baratte AOP Isigny</h3>
+          <p class="eng-desc">La crème des beurres normands. Fondant, lacté, irremplaçable.</p>
+          <span class="eng-card-hint" aria-hidden="true">i</span>
+        </article>
+
+        <article class="eng-card reveal reveal-delay-1" role="listitem" data-modal="citron" tabindex="0" aria-label="En savoir plus sur le Citron de Menton AOC">
+          <span class="eng-icon" aria-hidden="true">🍋</span>
+          <h3 class="eng-name">Citron de Menton AOC</h3>
+          <p class="eng-desc">Le seul citron protégé de France. Zeste parfumé, acidité douce.</p>
+          <span class="eng-card-hint" aria-hidden="true">i</span>
+        </article>
+
+        <article class="eng-card reveal reveal-delay-2" role="listitem" data-modal="miel" tabindex="0" aria-label="En savoir plus sur le Miel artisan des Alpes-Maritimes">
+          <span class="eng-icon" aria-hidden="true">🍯</span>
+          <h3 class="eng-name">Miel artisan des Alpes-Maritimes</h3>
+          <p class="eng-desc">Récolté à moins de 30 km de Nice. Fleurs sauvages et lavande.</p>
+          <span class="eng-card-hint" aria-hidden="true">i</span>
+        </article>
+
+        <article class="eng-card reveal reveal-delay-3" role="listitem" data-modal="oeufs" tabindex="0" aria-label="En savoir plus sur les Œufs plein air PACA">
+          <span class="eng-icon" aria-hidden="true">🥚</span>
+          <h3 class="eng-name">Œufs plein air PACA</h3>
+          <p class="eng-desc">Élevages en liberté, Provence-Alpes-Côte d'Azur. Jaune profond.</p>
+          <span class="eng-card-hint" aria-hidden="true">i</span>
+        </article>
+
+        <article class="eng-card reveal" role="listitem" data-modal="fleur" tabindex="0" aria-label="En savoir plus sur la Fleur d'oranger">
+          <span class="eng-icon" aria-hidden="true">🌸</span>
+          <h3 class="eng-name">Fleur d'oranger</h3>
+          <p class="eng-desc">Distillée à Vallauris, tradition grassoise centenaire.</p>
+          <span class="eng-card-hint" aria-hidden="true">i</span>
+        </article>
+
+        <article class="eng-card reveal reveal-delay-1" role="listitem" data-modal="amande" tabindex="0" aria-label="En savoir plus sur l'Amande de Provence">
+          <picture><source srcset="images/amande-provence.webp" type="image/webp"><img src="images/amande-provence.png" alt="Amande de Provence" class="eng-img" loading="eager" /></picture>
+          <h3 class="eng-name">Amande de Provence</h3>
+          <p class="eng-desc">Replantée en Provence. Douce, lactée, sans équivalent industriel.</p>
+          <span class="eng-card-hint" aria-hidden="true">i</span>
+        </article>
+
+        <article class="eng-card reveal reveal-delay-2" role="listitem" data-modal="noisette" tabindex="0" aria-label="En savoir plus sur la Noisette du Piémont IGP">
+          <span class="eng-icon" aria-hidden="true">🌰</span>
+          <h3 class="eng-name">Noisette du Piémont IGP</h3>
+          <p class="eng-desc">Tonda Gentile. La noisette des grands pâtissiers.</p>
+          <span class="eng-card-hint" aria-hidden="true">i</span>
+        </article>
+
+        <article class="eng-card reveal reveal-delay-3" role="listitem" data-modal="vanille" tabindex="0" aria-label="En savoir plus sur la Vanille Bourbon de Madagascar">
+          <picture><source srcset="images/vanille-rhum.webp" type="image/webp"><img src="images/vanille-rhum.jpg" alt="Gousses de vanille Bourbon" class="eng-img" loading="eager" /></picture>
+          <h3 class="eng-name">Vanille Bourbon de Madagascar</h3>
+          <p class="eng-desc">Filière directe. 200 composés aromatiques, calibre grand pâtissier.</p>
+          <span class="eng-card-hint" aria-hidden="true">i</span>
+        </article>
+
+        <article class="eng-card reveal" role="listitem" data-modal="rhum" tabindex="0" aria-label="En savoir plus sur le Rhum Bielle Marie-Galante">
+          <picture><source srcset="images/canne-sucre.webp" type="image/webp"><img src="images/canne-sucre.png" alt="Canne à sucre Marie-Galante" class="eng-img" loading="eager" /></picture>
+          <h3 class="eng-name">Rhum Bielle — Marie-Galante</h3>
+          <p class="eng-desc">AOC Guadeloupe. Pur jus de canne, tradition depuis 1769.</p>
+          <span class="eng-card-hint" aria-hidden="true">i</span>
+        </article>
+
+      </div>
+
+      <em class="eng-mention reveal">
+        « Parce que Mireille ne transigea jamais sur la qualité. »
+      </em>
+
+    </div>
+  </section>
+
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       MODALES FOURNISSEURS
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+
+  <!-- Beurre -->
+  <div class="modal-overlay" id="modal-beurre" role="dialog" aria-modal="true" aria-labelledby="modal-beurre-title">
+    <div class="modal-box">
+      <button class="modal-close-x" aria-label="Fermer">&times;</button>
+      <span class="modal-icon" aria-hidden="true">🧈</span>
+      <h3 class="modal-title" id="modal-beurre-title">Beurre baratte AOP Isigny</h3>
+      <p class="modal-supplier">Coopérative Isigny Sainte-Mère — Normandie</p>
+      <div class="modal-divider"></div>
+      <p class="modal-body">Fondée en 1932 sur les herbages de la baie des Veys, la coopérative Isigny Sainte-Mère réunit des éleveurs normands attachés à un savoir-faire centenaire. Le beurre est baratte lentement, à l'ancienne, ce qui préserve les diacétyls responsables de ce goût profond et crémeux incomparable. Sa teneur en matière grasse supérieure (84%) en fait l'âme de nos madeleines — et la base de notre beurre noisette.</p>
+      <span class="modal-label">AOP depuis 1986</span>
+      <button class="modal-close-btn">Fermer</button>
+    </div>
+  </div>
+
+  <!-- Citron -->
+  <div class="modal-overlay" id="modal-citron" role="dialog" aria-modal="true" aria-labelledby="modal-citron-title">
+    <div class="modal-box">
+      <button class="modal-close-x" aria-label="Fermer">&times;</button>
+      <span class="modal-icon" aria-hidden="true">🍋</span>
+      <h3 class="modal-title" id="modal-citron-title">Citron de Menton AOC</h3>
+      <p class="modal-supplier">Maison Gannac — Menton</p>
+      <div class="modal-divider"></div>
+      <p class="modal-body">Installée depuis 1991 sur les hauteurs de Menton, la Maison Gannac cultive 300 citronniers adultes sur les terrasses en restanques de la Riviera. Le citron de Menton est récolté à la main, un à un, sans aucun traitement après cueillette. Son zeste est d'une intensité aromatique sans équivalent — plus doux, plus floral, plus complexe que tout autre citron. À 35 kilomètres de notre marché du Cours Saleya, c'est notre voisin le plus précieux.</p>
+      <span class="modal-label">AOC — Récolte novembre à mars</span>
+      <button class="modal-close-btn">Fermer</button>
+    </div>
+  </div>
+
+  <!-- Miel -->
+  <div class="modal-overlay" id="modal-miel" role="dialog" aria-modal="true" aria-labelledby="modal-miel-title">
+    <div class="modal-box">
+      <button class="modal-close-x" aria-label="Fermer">&times;</button>
+      <span class="modal-icon" aria-hidden="true">🍯</span>
+      <h3 class="modal-title" id="modal-miel-title">Miel artisan des Alpes-Maritimes</h3>
+      <p class="modal-supplier">Miel06 — Anthony Lucas, Vence (Alpes-Maritimes)</p>
+      <div class="modal-divider"></div>
+      <p class="modal-body">Apiculteur dans les Alpes-Maritimes depuis 2012, Anthony Lucas conduit plus de 200 ruches sur des sites soigneusement sélectionnés pour leur flore méditerranéenne sauvage — garrigue, lavande, thym, romarin. Ses miels ne sont jamais chauffés au-delà de 40°C, ce qui préserve intégralement les arômes et les propriétés naturelles. Notre miel de Provence est récolté à quelques kilomètres de notre boutique.</p>
+      <span class="modal-label">Note clients : 4,8/5</span>
+      <button class="modal-close-btn">Fermer</button>
+    </div>
+  </div>
+
+  <!-- Œufs -->
+  <div class="modal-overlay" id="modal-oeufs" role="dialog" aria-modal="true" aria-labelledby="modal-oeufs-title">
+    <div class="modal-box">
+      <button class="modal-close-x" aria-label="Fermer">&times;</button>
+      <span class="modal-icon" aria-hidden="true">🥚</span>
+      <h3 class="modal-title" id="modal-oeufs-title">Œufs plein air PACA</h3>
+      <p class="modal-supplier">La Plume Blanche — Vence (Alpes-Maritimes)</p>
+      <div class="modal-divider"></div>
+      <p class="modal-body">Spécialiste du conditionnement d'œufs depuis 1970, La Plume Blanche sélectionne de petits élevages varois et provençaux engagés dans l'élevage en plein air. Les poules circulent librement sur des parcours enherbés, sans éclairage artificiel forcé. Résultat : des jaunes d'œufs d'un orange profond, une richesse en nutriments supérieure, et ce goût rond qui fait toute la différence dans une pâte à madeleine. Livraison directe dans les Alpes-Maritimes.</p>
+      <span class="modal-label">Plein air — Élevages PACA</span>
+      <button class="modal-close-btn">Fermer</button>
+    </div>
+  </div>
+
+  <!-- Fleur d'oranger -->
+  <div class="modal-overlay" id="modal-fleur" role="dialog" aria-modal="true" aria-labelledby="modal-fleur-title">
+    <div class="modal-box">
+      <button class="modal-close-x" aria-label="Fermer">&times;</button>
+      <span class="modal-icon" aria-hidden="true">🌸</span>
+      <h3 class="modal-title" id="modal-fleur-title">Fleur d'oranger</h3>
+      <p class="modal-supplier">Coopérative Nérolium — Vallauris</p>
+      <div class="modal-divider"></div>
+      <p class="modal-body">Les origines de la Coopérative Nérolium remontent à la fin du XIXème siècle, héritière des premières cultures florales des collines de Grasse. Les fleurs de bigaradier sont distillées à la vapeur d'eau dans la pure tradition grassoise, sans ajout d'arôme artificiel. Cette eau de fleur d'oranger distillée à Vallauris — à vingt minutes de Nice — apporte à nos madeleines leur signature méditerranéenne la plus authentique.</p>
+      <span class="modal-label">Origine : Vallauris — Alpes-Maritimes</span>
+      <button class="modal-close-btn">Fermer</button>
+    </div>
+  </div>
+
+  <!-- Amande -->
+  <div class="modal-overlay" id="modal-amande" role="dialog" aria-modal="true" aria-labelledby="modal-amande-title">
+    <div class="modal-box">
+      <button class="modal-close-x" aria-label="Fermer">&times;</button>
+      <span class="modal-icon" aria-hidden="true">🌰</span>
+      <h3 class="modal-title" id="modal-amande-title">Amande de Provence</h3>
+      <p class="modal-supplier">L'Amandelier — William et Géraldine Calvière, Provence</p>
+      <div class="modal-divider"></div>
+      <p class="modal-body">William et Géraldine Calvière ont choisi de replanter des amandiers en Provence quand la filière avait presque disparu. Leur domaine produit des amandes en agriculture raisonnée, récoltées à maturité complète et transformées sur place : entières, en poudre, en purée. L'amande de Provence développe des arômes de lait doux et de miel impossibles à retrouver dans les variétés industrielles californiennes. C'est ce goût-là que Mireille aurait choisi.</p>
+      <span class="modal-label">IGP Amande de Provence en cours</span>
+      <button class="modal-close-btn">Fermer</button>
+    </div>
+  </div>
+
+  <!-- Noisette -->
+  <div class="modal-overlay" id="modal-noisette" role="dialog" aria-modal="true" aria-labelledby="modal-noisette-title">
+    <div class="modal-box">
+      <button class="modal-close-x" aria-label="Fermer">&times;</button>
+      <span class="modal-icon" aria-hidden="true">🌰</span>
+      <h3 class="modal-title" id="modal-noisette-title">Noisette du Piémont IGP</h3>
+      <p class="modal-supplier">Sélection Pariani — collines des Langhe, Piémont (Italie)</p>
+      <div class="modal-divider"></div>
+      <p class="modal-body">La Tonda Gentile Trilobata des collines de Cuneo et d'Alba est protégée par une IGP et unanimement considérée comme la meilleure noisette du monde. Pariani la torréfie selon un processus artisanal précis — température contrôlée, durée maîtrisée — pour révéler ses arômes profonds de cacao, de café et de caramel sans jamais l'amertume. C'est la noisette des grands chocolatiers et pâtissiers français. Nous l'avons choisie pour Mireille.</p>
+      <span class="modal-label">IGP Nocciola Piemonte</span>
+      <button class="modal-close-btn">Fermer</button>
+    </div>
+  </div>
+
+  <!-- Vanille -->
+  <div class="modal-overlay" id="modal-vanille" role="dialog" aria-modal="true" aria-labelledby="modal-vanille-title">
+    <div class="modal-box">
+      <button class="modal-close-x" aria-label="Fermer">&times;</button>
+      <span class="modal-icon" aria-hidden="true">🌿</span>
+      <h3 class="modal-title" id="modal-vanille-title">Vanille Bourbon de Madagascar</h3>
+      <p class="modal-supplier">Alsace Vanille — Madagascar</p>
+      <div class="modal-divider"></div>
+      <p class="modal-body">Alsace Vanille travaille en filière directe avec des producteurs de Madagascar, sans intermédiaire. Les gousses sont récoltées à la main, échaudées, étuvées et séchées pendant plusieurs mois selon le processus traditionnel bourbon. Conditionnées sous vide pour préserver leurs 200 composés aromatiques, elles mesurent entre 16 et 18 cm — le calibre des grands pâtissiers. Une demi-gousse suffit à parfumer un lot de 24 madeleines.</p>
+      <span class="modal-label">Madagascar — Filière directe</span>
+      <button class="modal-close-btn">Fermer</button>
+    </div>
+  </div>
+
+  <!-- Rhum -->
+  <div class="modal-overlay" id="modal-rhum" role="dialog" aria-modal="true" aria-labelledby="modal-rhum-title">
+    <div class="modal-box">
+      <button class="modal-close-x" aria-label="Fermer">&times;</button>
+      <span class="modal-icon" aria-hidden="true">🍬</span>
+      <h3 class="modal-title" id="modal-rhum-title">Rhum Bielle — Marie-Galante</h3>
+      <p class="modal-supplier">Distillerie Bielle — Marie-Galante (Guadeloupe)</p>
+      <div class="modal-divider"></div>
+      <p class="modal-body">L'île de Marie-Galante, surnommée l'île aux cent moulins, a toujours été réputée pour la qualité exceptionnelle de son rhum agricole élaboré au pur jus de canne fraîche. La distillerie Bielle perpétue cette tradition depuis 1769 sur ses 40 hectares de canne à sucre. Son blanc 59° développe des notes de canne fraîche, d'agrumes et une discrète vanille naturelle qui s'exprime magnifiquement en punchage après cuisson — déposé au pinceau sur la madeleine encore tiède, il reste intact et parfumé.</p>
+      <span class="modal-label">Rhum Agricole AOC Guadeloupe</span>
+      <button class="modal-close-btn">Fermer</button>
+    </div>
+  </div>
+
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       SECTION 5 — NOS ÉCRINS (PACKAGING)
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <section id="ecrins" aria-labelledby="ecrins-title">
+    <div class="section-inner">
+
+      <span class="section-label">Pour nos partenaires conciergeries &amp; hôtels</span>
+      <h2 class="section-title" id="ecrins-title">Nos Écrins</h2>
+      <div class="title-ornament" aria-hidden="true"></div>
+      <p class="ecrins-subtitle">Deux formats pensés pour l'hospitalité de luxe sur la Côte d'Azur.</p>
+
+      <div class="ecrins-grid">
+
+        <!-- Boîte Craft -->
+        <article class="ecrin-card reveal">
+          <div class="ecrin-img-wrap">
+            <picture>
+              <source srcset="images/packaging-craft.webp" type="image/webp">
+              <img
+                src="images/packaging-craft.jpg"
+                data-src="images/packaging-craft.jpg"
+                alt="Boîte kraft Les Madeleines de Mireille ouverte sur une table de salon, avec madeleines dorées et livre de Provence"
+                class="ecrin-img"
+                loading="lazy"
+              />
+            </picture>
+          </div>
+          <div class="ecrin-body">
+            <span class="ecrin-badge">Format Découverte</span>
+            <h3 class="ecrin-name">La Boîte Craft</h3>
+            <p class="ecrin-desc">Boîte kraft habillée de l'affiche illustrée de Mireille. Accueil de qualité, touche artisanale et chaleureuse. Idéale pour les welcome packs et coffrets d'arrivée.</p>
+            <ul class="ecrin-details">
+              <li>6 madeleines fraîches du jour</li>
+              <li>Présentation illustrée · Affiche Côte d'Azur</li>
+              <li>Livraison hôtel sur demande</li>
+            </ul>
+            <div class="ecrin-price">
+              <span class="ecrin-price-label">Tarif partenaire</span>
+              <span class="ecrin-price-value">Sur devis</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Boîte Métal -->
+        <article class="ecrin-card reveal reveal-delay-2">
+          <div class="ecrin-img-wrap">
+            <picture>
+              <source srcset="images/packaging-metal.webp" type="image/webp">
+              <img
+                src="images/packaging-metal.jpg"
+                data-src="images/packaging-metal.jpg"
+                alt="Boîte métallique bleue Les Madeleines de Mireille ouverte sur une terrasse face à la mer Méditerranée"
+                class="ecrin-img"
+                loading="lazy"
+              />
+            </picture>
+          </div>
+          <div class="ecrin-body">
+            <span class="ecrin-badge ecrin-badge-premium">Format Prestige</span>
+            <h3 class="ecrin-name">La Boîte Métal</h3>
+            <p class="ecrin-desc">Boîte en métal bleu marine gravée, à conserver comme souvenir de la Côte d'Azur. Offre premium pour les suites, cadeaux VIP et événements de prestige.</p>
+            <ul class="ecrin-details">
+              <li>12 madeleines fraîches du jour</li>
+              <li>Boîte métal collector · À conserver</li>
+              <li>Personnalisation possible (nom, date)</li>
+            </ul>
+            <div class="ecrin-price">
+              <span class="ecrin-price-label">Tarif partenaire</span>
+              <span class="ecrin-price-value">Sur devis</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="ecrins-cta-wrap reveal">
+        <p class="ecrins-cta-text">Demande de partenariat, tarifs dégressifs, livraison planifiée :</p>
+        <a href="mailto:lesmadeleinesdemireille@gmail.com" class="ecrins-cta-btn">
+          Nous contacter
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       SECTION 6 — OÙ NOUS TROUVER
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <section id="trouver" aria-labelledby="trouver-title">
+    <div class="section-inner">
+
+      <span class="section-label">En personne & en livraison</span>
+      <h2 class="section-title" id="trouver-title">Retrouvez-nous</h2>
+      <div class="title-ornament" aria-hidden="true"></div>
+
+      <div class="trouver-grid">
+
+        <!-- Card Marchés -->
+        <article class="trouver-card reveal" aria-label="Prochainement sur les marchés">
+          <span class="trouver-card-icon" aria-hidden="true">📍</span>
+          <span class="trouver-card-label">Prochainement</span>
+          <h3 class="trouver-card-title">Marseille &amp; Nice</h3>
+          <div class="trouver-card-body">
+
+            <div class="trouver-map-wrap">
+              <!-- Carte Google Maps centrée sur la Côte d'Azur, de Marseille à Menton -->
+              <iframe
+                class="trouver-map-iframe"
+                src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d622155.2931454494!2d6.099999999999994!3d43.449999999999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2sfr!4v1709900000000!5m2!1sfr!2sfr"
+                title="Carte zone de livraison Marseille à Menton — Les Madeleines de Mireille"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen=""
+                aria-label="Carte Google Maps montrant la zone de livraison de Marseille à Menton"
+              ></iframe>
+              <div class="map-overlay-labels">
+                <span class="map-pin map-pin-left">📍 Marseille</span>
+                <span class="map-zone-label">— Zone de livraison —</span>
+                <span class="map-pin map-pin-right">📍 Menton</span>
+              </div>
+            </div>
+            <em>Ouverture des marchés annoncée prochainement</em>
+          </div>
+        </article>
+
+        <!-- Card Commandes -->
+        <article class="trouver-card reveal reveal-delay-2" aria-label="Commandes et livraisons">
+          <span class="trouver-card-icon" aria-hidden="true">✉️</span>
+          <span class="trouver-card-label">Commandes & livraisons</span>
+          <h3 class="trouver-card-title">Conciergeries &amp; Hôtels</h3>
+          <div class="trouver-card-body">
+            Commandes conciergeries et professionnels<br>
+            <strong>Livraison de Marseille à Menton</strong><br>
+            <em>Coffrets cadeaux sur mesure</em>
+          </div>
+          <a
+            href="mailto:lesmadeleinesdemireille@gmail.com"
+            class="trouver-card-link"
+            aria-label="Envoyer un email à Les Madeleines de Mireille"
+          >
+            lesmadeleinesdemireille@gmail.com
+            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       FOOTER
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <footer role="contentinfo">
+
+    <picture>
+      <source srcset="images/medallion-logo.webp" type="image/webp">
+      <img
+        src="images/medallion-logo.jpg"
+        alt="Logo médaillon Les Madeleines de Mireille"
+        class="footer-logo"
+        width="90"
+        height="90"
+        loading="lazy"
+      />
+    </picture>
+
+    <span class="footer-brand">Les Madeleines de Mireille</span>
+    <p class="footer-location">Côte d'Azur · Depuis toujours</p>
+
+    <div class="footer-divider" aria-hidden="true"></div>
+
+    <nav class="footer-links" aria-label="Liens du pied de page">
+      <a href="#histoire">L'Histoire</a>
+      <a href="#saveurs">Nos Saveurs</a>
+      <a href="#engagements">Nos Engagements</a>
+      <a href="#ecrins">Nos Écrins</a>
+      <a href="#trouver">Nous Trouver</a>
+      <a href="partenaires.html" style="color: var(--gold); font-weight:600;">Espace Partenaires</a>
+      <a href="mailto:lesmadeleinesdemireille@gmail.com">Contact</a>
+    </nav>
+
+    <a
+      href="https://instagram.com/lesmadeleinesdemireille"
+      class="footer-insta"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Suivre @lesmadeleinesdemireille sur Instagram"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+      </svg>
+      @lesmadeleinesdemireille
+    </a>
+
+    <p class="footer-copy">
+      © 2025 Les Madeleines de Mireille — Nice, Côte d'Azur. Tous droits réservés.
+    </p>
+
+    <p class="footer-legal">
+      Site vitrine · <a href="mailto:contact@madeleinesmireille.fr">Mentions légales</a> ·
+      Fait avec amour et beurre noisette 🧈
+    </p>
+
+  </footer>
+
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       JAVASCRIPT
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="main.js"></script>
+
+</body>
+</html>

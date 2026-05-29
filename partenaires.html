@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Espace Partenaires — Les Madeleines de Mireille. Offres B2B pour conciergeries et hôtels de la Côte d'Azur. Tarifs, formats et livraison de Marseille à Menton." />
+  <title>Espace Partenaires — Les Madeleines de Mireille</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Great+Vibes&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─────────────────────────────────────────
+       RESET & BASE
+    ───────────────────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --terracotta: #C4956A;
+      --turquoise:  #4AADBC;
+      --gold:       #C9A84C;
+      --gold-light: #E2C97E;
+      --navy:       #1B3A6B;
+      --cream:      #FAF6EF;
+      --cream-dark: #F0E8D8;
+      --charcoal:   #2C2C2C;
+      --stone:      #9E8B74;
+      --white:      #FFFFFF;
+
+      --ff-serif:  'Cormorant Garamond', Georgia, serif;
+      --ff-sans:   'Lato', 'Source Sans Pro', sans-serif;
+      --ff-script: 'Great Vibes', cursive;
+
+      --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow-card: 0 8px 40px rgba(27,58,107,0.12);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--ff-sans);
+      background-color: var(--cream);
+      color: var(--charcoal);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: var(--terracotta); border-radius: 3px; }
+
+    /* ─────────────────────────────────────────
+       NAV
+    ───────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.9rem 1.5rem;
+      background: rgba(27, 58, 107, 0.97);
+      box-shadow: 0 2px 20px rgba(27,58,107,0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.6rem;
+      list-style: none;
+      flex-wrap: nowrap;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-family: var(--ff-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.80);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-links .nav-partenaires a {
+      color: var(--gold-light);
+      border: 1px solid rgba(226,201,126,0.55);
+      padding: 0.3rem 0.7rem;
+      border-radius: 2px;
+    }
+
+    .nav-links .nav-partenaires a:hover {
+      background: var(--gold-light);
+      color: var(--navy);
+      border-color: var(--gold-light);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--cream);
+      border-radius: 2px;
+    }
+
+    /* ─────────────────────────────────────────
+       HERO PARTENAIRES
+    ───────────────────────────────────────── */
+    .partenaires-hero {
+      padding: 10rem 2rem 5rem;
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .partenaires-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 60%, rgba(74,173,188,0.10) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 30%, rgba(201,168,76,0.09) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: block;
+      font-family: var(--ff-sans);
+      font-size: 0.70rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.3s forwards;
+    }
+
+    .partenaires-hero h1 {
+      font-family: var(--ff-script);
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.5s forwards;
+    }
+
+    .partenaires-hero .hero-sub {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: rgba(250,246,239,0.75);
+      max-width: 620px;
+      margin: 0 auto 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.9s 0.7s forwards;
+    }
+
+    .hero-ornament {
+      display: block;
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(to right, var(--gold), var(--turquoise));
+      margin: 0 auto;
+      opacity: 0;
+      animation: fadeIn 0.9s 0.9s forwards;
+    }
+
+    /* ─────────────────────────────────────────
+       SHARED SECTION
+    ───────────────────────────────────────── */
+    .section {
+      padding: 6rem 2rem;
+    }
+
+    .section-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 0.70rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.8rem;
+      font-family: var(--ff-sans);
+    }
+
+    .section-title {
+      font-family: var(--ff-serif);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 400;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .title-ornament {
+      display: block;
+      width: 50px;
+      height: 2px;
+      background: linear-gradient(to right, var(--gold), var(--terracotta));
+      margin: 1rem 0 2rem;
+    }
+
+    /* ─────────────────────────────────────────
+       SECTION 1 — POURQUOI NOUS CHOISIR
+    ───────────────────────────────────────── */
+    .why-section {
+      background: var(--cream);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+
+    .why-card {
+      padding: 2.2rem 1.8rem;
+      background: var(--white);
+      border: 1px solid rgba(196,149,106,0.18);
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .why-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--gold), var(--terracotta));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+
+    .why-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .why-card:hover::before { transform: scaleX(1); }
+
+    .why-icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .why-title {
+      font-family: var(--ff-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+    }
+
+    .why-desc {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 0.97rem;
+      color: var(--stone);
+      line-height: 1.65;
+    }
+
+    /* ─────────────────────────────────────────
+       SECTION 2 — OFFRES & TARIFS
+    ───────────────────────────────────────── */
+    .offres-section {
+      background: linear-gradient(180deg, #F5EEE2 0%, var(--cream) 100%);
+    }
+
+    .offres-section .section-title,
+    .offres-section .section-label { text-align: center; }
+    .offres-section .title-ornament { margin-left: auto; margin-right: auto; }
+
+    .offres-subtitle {
+      text-align: center;
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--stone);
+      margin-bottom: 3rem;
+    }
+
+    /* Formats */
+    .formats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .format-card {
+      background: var(--white);
+      border: 1px solid rgba(196,149,106,0.20);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .format-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-card);
+    }
+
+    .format-header {
+      padding: 2rem 2rem 1.5rem;
+      background: var(--navy);
+      position: relative;
+    }
+
+    .format-header-premium {
+      background: linear-gradient(135deg, var(--navy) 60%, #0e2147);
+    }
+
+    .format-badge {
+      display: inline-block;
+      font-family: var(--ff-sans);
+      font-size: 0.60rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--gold-light);
+      padding: 0.2rem 0.7rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .format-badge-premium {
+      background: var(--gold);
+    }
+
+    .format-name {
+      font-family: var(--ff-script);
+      font-size: 2rem;
+      color: var(--cream);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .format-count {
+      font-family: var(--ff-sans);
+      font-size: 0.78rem;
+      letter-spacing: 0.10em;
+      color: rgba(250,246,239,0.65);
+      text-transform: uppercase;
+    }
+
+    .format-body {
+      padding: 1.8rem 2rem;
+    }
+
+    .format-desc {
+      font-family: var(--ff-serif);
+      font-size: 0.97rem;
+      color: #5a4e42;
+      line-height: 1.75;
+      margin-bottom: 1.4rem;
+    }
+
+    .format-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      padding: 1rem 0;
+      border-top: 1px solid rgba(196,149,106,0.20);
+      border-bottom: 1px solid rgba(196,149,106,0.20);
+      margin-bottom: 1.2rem;
+    }
+
+    .format-price-label {
+      font-family: var(--ff-sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+
+    .format-price-value {
+      font-family: var(--ff-serif);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .format-price-unit {
+      font-family: var(--ff-sans);
+      font-size: 0.72rem;
+      color: var(--stone);
+    }
+
+    .format-detail {
+      font-family: var(--ff-sans);
+      font-size: 0.78rem;
+      color: var(--stone);
+      line-height: 1.6;
+    }
+
+    .format-detail span {
+      color: var(--terracotta);
+      font-style: italic;
+    }
+
+    /* Packs */
+    .packs-title {
+      font-family: var(--ff-serif);
+      font-size: 1.4rem;
+      color: var(--navy);
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-weight: 400;
+    }
+
+    .packs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .pack-card {
+      background: var(--navy);
+      padding: 1.8rem 1.4rem;
+      text-align: center;
+      border: 1px solid rgba(201,168,76,0.25);
+      transition: background var(--transition), transform var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pack-card:hover {
+      background: #0e2147;
+      transform: translateY(-4px);
+    }
+
+    .pack-card.pack-featured {
+      border-color: var(--gold);
+    }
+
+    .pack-card.pack-featured::before {
+      content: 'Recommandé';
+      position: absolute;
+      top: 0.6rem;
+      right: -2rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: var(--ff-sans);
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      padding: 0.2rem 2.5rem;
+      transform: rotate(35deg);
+    }
+
+    .pack-name {
+      font-family: var(--ff-sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .pack-qty {
+      font-family: var(--ff-serif);
+      font-size: 1.1rem;
+      color: rgba(250,246,239,0.80);
+      margin-bottom: 0.8rem;
+    }
+
+    .pack-price {
+      font-family: var(--ff-serif);
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--cream);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .pack-unit {
+      font-family: var(--ff-sans);
+      font-size: 0.70rem;
+      color: rgba(250,246,239,0.50);
+      letter-spacing: 0.08em;
+    }
+
+    /* Benchmark */
+    .benchmark-bar {
+      margin-top: 2.5rem;
+      padding: 1.4rem 2rem;
+      background: rgba(27,58,107,0.06);
+      border-left: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .benchmark-bar p {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 0.97rem;
+      color: var(--navy);
+      line-height: 1.6;
+    }
+
+    .benchmark-bar strong {
+      color: var(--terracotta);
+    }
+
+    /* ─────────────────────────────────────────
+       SECTION 3 — SAVEURS DISPONIBLES
+    ───────────────────────────────────────── */
+    .saveurs-section {
+      background: var(--navy);
+      padding: 5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .saveurs-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(74,173,188,0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .saveurs-section .section-label { color: var(--gold-light); text-align: center; }
+    .saveurs-section .section-title { color: var(--cream); text-align: center; }
+    .saveurs-section .title-ornament {
+      background: linear-gradient(to right, var(--gold), var(--turquoise));
+      margin-left: auto; margin-right: auto;
+    }
+
+    .saveurs-partenaires-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .saveur-p-card {
+      padding: 1.6rem 1.4rem;
+      border: 1px solid rgba(201,168,76,0.20);
+      background: rgba(250,246,239,0.04);
+      text-align: center;
+      transition: background var(--transition), border-color var(--transition);
+    }
+
+    .saveur-p-card:hover {
+      background: rgba(201,168,76,0.07);
+      border-color: rgba(201,168,76,0.45);
+    }
+
+    .saveur-p-emoji {
+      font-size: 1.8rem;
+      display: block;
+      margin-bottom: 0.7rem;
+    }
+
+    .saveur-p-name {
+      font-family: var(--ff-serif);
+      font-size: 1.05rem;
+      color: var(--cream);
+      margin-bottom: 0.3rem;
+    }
+
+    .saveur-p-badge {
+      display: inline-block;
+      font-family: var(--ff-sans);
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid rgba(226,201,126,0.35);
+      padding: 0.12rem 0.5rem;
+    }
+
+    .saveurs-note-p {
+      text-align: center;
+      margin-top: 2rem;
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: rgba(250,246,239,0.55);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─────────────────────────────────────────
+       SECTION 4 — LIVRAISON
+    ───────────────────────────────────────── */
+    .livraison-section {
+      background: var(--cream-dark);
+    }
+
+    .livraison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .livraison-card {
+      background: var(--white);
+      padding: 2.4rem 2.2rem;
+      border: 1px solid rgba(196,149,106,0.20);
+      position: relative;
+    }
+
+    .livraison-card::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--gold), var(--terracotta));
+    }
+
+    .livraison-icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .livraison-title {
+      font-family: var(--ff-serif);
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: var(--navy);
+      margin-bottom: 1.2rem;
+    }
+
+    .livraison-list {
+      list-style: none;
+    }
+
+    .livraison-list li {
+      font-family: var(--ff-serif);
+      font-size: 1rem;
+      color: #5a4e42;
+      padding: 0.5rem 0;
+      padding-left: 1.4rem;
+      position: relative;
+      border-bottom: 1px solid rgba(196,149,106,0.12);
+      line-height: 1.5;
+    }
+
+    .livraison-list li:last-child { border-bottom: none; }
+
+    .livraison-list li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+
+    .livraison-list li strong {
+      color: var(--navy);
+    }
+
+    .livraison-list li em {
+      color: var(--terracotta);
+      font-style: italic;
+    }
+
+    .map-wrap {
+      position: relative;
+      width: 100%;
+      margin-top: 0.5rem;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid rgba(201,168,76,0.35);
+      box-shadow: 0 6px 24px rgba(27,58,107,0.14);
+    }
+
+    .map-iframe {
+      display: block;
+      width: 100%;
+      height: 260px;
+      border: none;
+    }
+
+    .map-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(27,58,107,0.90);
+      padding: 0.45rem 0.8rem;
+      font-family: var(--ff-sans);
+      font-size: 0.70rem;
+      color: #fff;
+      letter-spacing: 0.06em;
+    }
+
+    .map-pin { font-weight: 700; }
+    .map-zone { color: var(--gold-light); font-style: italic; font-size: 0.65rem; }
+
+    /* ─────────────────────────────────────────
+       SECTION 5 — CONTACT / CTA
+    ───────────────────────────────────────── */
+    .contact-section {
+      background: var(--navy);
+      padding: 6rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 80%, rgba(201,168,76,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .contact-script {
+      font-family: var(--ff-script);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: var(--cream);
+      display: block;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.2s forwards;
+    }
+
+    .contact-sub {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: rgba(250,246,239,0.70);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      opacity: 0;
+      animation: fadeUp 1s 0.4s forwards;
+    }
+
+    .contact-buttons {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 1s 0.6s forwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--ff-sans);
+      font-size: 0.80rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--gold-light);
+      padding: 1rem 2.4rem;
+      text-decoration: none;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--ff-sans);
+      font-size: 0.80rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cream);
+      border: 1.5px solid rgba(250,246,239,0.35);
+      padding: 1rem 2.4rem;
+      text-decoration: none;
+      transition: border-color var(--transition), color var(--transition), transform var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .contact-info {
+      margin-top: 2.5rem;
+      font-family: var(--ff-sans);
+      font-size: 0.80rem;
+      color: rgba(250,246,239,0.45);
+      letter-spacing: 0.06em;
+    }
+
+    .contact-info a {
+      color: rgba(250,246,239,0.60);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .contact-info a:hover { color: var(--gold-light); }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    footer {
+      background: var(--cream);
+      border-top: 1px solid rgba(196,149,106,0.20);
+      padding: 3rem 2rem 2rem;
+      text-align: center;
+    }
+
+    .footer-logo {
+      width: 70px;
+      height: 70px;
+      object-fit: contain;
+      border-radius: 50%;
+      margin-bottom: 1.2rem;
+      filter: drop-shadow(0 4px 14px rgba(27,58,107,0.14));
+    }
+
+    .footer-brand {
+      font-family: var(--ff-script);
+      font-size: 1.7rem;
+      color: var(--navy);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+
+    .footer-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1.2rem;
+      font-family: var(--ff-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--stone);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+
+    .footer-back:hover { color: var(--navy); }
+
+    .footer-copy {
+      margin-top: 1.5rem;
+      font-size: 0.72rem;
+      color: var(--stone);
+    }
+
+    /* ─────────────────────────────────────────
+       ANIMATIONS
+    ───────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .packs-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 0.9rem 1.4rem;
+        justify-content: flex-end;
+      }
+
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(27,58,107,0.97);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2.5rem;
+        z-index: 150;
+      }
+
+      .nav-links.open { display: flex; }
+      .nav-links.open a { font-size: 1rem; }
+      .nav-toggle { display: flex; z-index: 200; }
+
+      .why-grid { grid-template-columns: 1fr; }
+      .formats-grid { grid-template-columns: 1fr; }
+      .packs-grid { grid-template-columns: 1fr; }
+      .saveurs-partenaires-grid { grid-template-columns: repeat(2, 1fr); }
+      .livraison-grid { grid-template-columns: 1fr; }
+
+      .section { padding: 4rem 1.4rem; }
+      .partenaires-hero { padding: 8rem 1.4rem 4rem; }
+    }
+
+    @media (max-width: 480px) {
+      .saveurs-partenaires-grid { grid-template-columns: 1fr 1fr; }
+      .contact-buttons { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       NAV
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <nav id="main-nav" aria-label="Navigation principale">
+    <ul class="nav-links" id="nav-links" role="list">
+      <li><a href="index.html#histoire">L'Histoire</a></li>
+      <li><a href="index.html#saveurs">Nos Saveurs</a></li>
+      <li><a href="index.html#engagements">Nos Engagements</a></li>
+      <li><a href="index.html#ecrins">Nos Écrins</a></li>
+      <li><a href="index.html#trouver">Nous Trouver</a></li>
+      <li class="nav-partenaires"><a href="partenaires.html">Espace Partenaires</a></li>
+      <li><a href="mailto:lesmadeleinesdemireille@gmail.com">Contact</a></li>
+    </ul>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       HERO
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <div class="partenaires-hero">
+    <span class="hero-eyebrow">Conciergeries &amp; Hôtels — Côte d'Azur</span>
+    <h1>Espace Partenaires</h1>
+    <p class="hero-sub">Des madeleines artisanales pour sublimer l'accueil de vos clients. Tarifs dégressifs, livraison planifiée de Marseille à Menton.</p>
+    <span class="hero-ornament"></span>
+  </div>
+
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       SECTION 1 — POURQUOI NOUS CHOISIR
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <div class="section why-section">
+    <div class="section-inner">
+      <span class="section-label">Pourquoi nous choisir</span>
+      <h2 class="section-title">Un produit qui parle de votre territoire</h2>
+      <div class="title-ornament"></div>
+
+      <div class="why-grid">
+
+        <div class="why-card reveal">
+          <span class="why-icon">🌿</span>
+          <h3 class="why-title">Ingrédients d'exception</h3>
+          <p class="why-desc">Citron AOC de Menton, fleur d'oranger de Vallauris, beurre AOP d'Isigny. Chaque madeleine raconte un terroir authentique que vos clients emportent avec eux.</p>
+        </div>
+
+        <div class="why-card reveal reveal-delay-1">
+          <span class="why-icon">🤝</span>
+          <h3 class="why-title">Partenariat sur mesure</h3>
+          <p class="why-desc">Tarifs dégressifs selon volume, commandes planifiées, livraison directe à votre établissement. Nous nous adaptons à vos rythmes et à vos besoins.</p>
+        </div>
+
+        <div class="why-card reveal reveal-delay-2">
+          <span class="why-icon">✨</span>
+          <h3 class="why-title">L'expérience client rehaussée</h3>
+          <p class="why-desc">Une boîte de madeleines artisanales dans une chambre, c'est l'attention qui transforme un séjour en souvenir. Simple, élégant, mémorable.</p>
+        </div>
+
+        <div class="why-card reveal">
+          <span class="why-icon">🎁</span>
+          <h3 class="why-title">Deux formats, un message</h3>
+          <p class="why-desc">La Boîte Craft pour l'accueil chaleureux, la Boîte Métal pour l'instant prestige. Les deux formats s'intègrent naturellement dans vos welcome packs.</p>
+        </div>
+
+        <div class="why-card reveal reveal-delay-1">
+          <span class="why-icon">📅</span>
+          <h3 class="why-title">Fraîcheur garantie</h3>
+          <p class="why-desc">Préparées la veille, livrées le lendemain. Sans conservateurs, sans additifs. Vos clients reçoivent des madeleines du jour, pas du rayon pâtisserie industrielle.</p>
+        </div>
+
+        <div class="why-card reveal reveal-delay-2">
+          <span class="why-icon">📖</span>
+          <h3 class="why-title">Une histoire vraie</h3>
+          <p class="why-desc">Derrière chaque boîte, il y a Mireille — professeure de cuisine, maman, gardienne de recettes manuscrites. Un storytelling authentique que vos clients aimeront partager.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       SECTION 2 — OFFRES & TARIFS
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <div class="section offres-section">
+    <div class="section-inner">
+
+      <span class="section-label">Tarifs partenaires</span>
+      <h2 class="section-title">Nos offres</h2>
+      <div class="title-ornament"></div>
+      <p class="offres-subtitle">Deux formats, trois packs. Conçus pour s'adapter à tous les volumes.</p>
+
+      <!-- Formats unitaires -->
+      <div class="formats-grid">
+
+        <div class="format-card reveal">
+          <div class="format-header">
+            <span class="format-badge">Format Découverte</span>
+            <span class="format-name">La Boîte Craft</span>
+            <span class="format-count">6 madeleines · Boîte kraft illustrée</span>
+          </div>
+          <div class="format-body">
+            <p class="format-desc">La boîte d'accueil par excellence. Habillée de l'affiche illustrée de Mireille, elle apporte une touche artisanale et chaleureuse à chaque arrivée. Idéale pour les welcome packs, les coffrets de chambre et les attentions de conciergerie.</p>
+            <div class="format-price-row">
+              <span class="format-price-label">Tarif partenaire</span>
+              <span class="format-price-value">5,50 €</span>
+              <span class="format-price-unit">/ boîte</span>
+            </div>
+            <p class="format-detail">Soit <span>0,92 € / madeleine</span> · Tarifs dégressifs sur packs</p>
+          </div>
+        </div>
+
+        <div class="format-card reveal reveal-delay-2">
+          <div class="format-header format-header-premium">
+            <span class="format-badge format-badge-premium">Format Prestige</span>
+            <span class="format-name">La Boîte Métal</span>
+            <span class="format-count">12 madeleines · Boîte métal collector</span>
+          </div>
+          <div class="format-body">
+            <p class="format-desc">La boîte en métal bleu marine gravée au nom des Madeleines de Mireille. À conserver comme souvenir de la Côte d'Azur. Pour les suites, les cadeaux VIP, les occasions qui méritent l'exceptionnel. Personnalisation possible.</p>
+            <div class="format-price-row">
+              <span class="format-price-label">Tarif partenaire</span>
+              <span class="format-price-value">14,00 €</span>
+              <span class="format-price-unit">/ boîte</span>
+            </div>
+            <p class="format-detail">Personnalisation possible · <span>Livraison planifiée sur demande</span></p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Packs -->
+      <h3 class="packs-title reveal">Packs commande récurrente</h3>
+      <div class="packs-grid">
+
+        <div class="pack-card reveal">
+          <p class="pack-name">Pack S</p>
+          <p class="pack-qty">5 Boîtes Craft</p>
+          <span class="pack-price">25 €</span>
+          <span class="pack-unit">5,00 € / boîte</span>
+        </div>
+
+        <div class="pack-card pack-featured reveal reveal-delay-1">
+          <p class="pack-name">Pack M</p>
+          <p class="pack-qty">10 Boîtes Craft</p>
+          <span class="pack-price">45 €</span>
+          <span class="pack-unit">4,50 € / boîte</span>
+        </div>
+
+        <div class="pack-card reveal reveal-delay-2">
+          <p class="pack-name">Pack L</p>
+          <p class="pack-qty">20 Boîtes Craft</p>
+          <span class="pack-price">80 €</span>
+          <span class="pack-unit">4,00 € / boîte</span>
+        </div>
+
+      </div>
+
+      <div class="benchmark-bar reveal">
+        <p>💡 À titre de comparaison, les madeleines artisanales haut de gamme de référence (Christophe d'Aix) sont proposées à <strong>environ 0,65 € / madeleine</strong> en grande surface. Les nôtres, livrées fraîches à votre établissement avec ingrédients AOC/IGP, sont à <strong>0,92 € l'unité</strong> — un positionnement premium pleinement justifié.</p>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       SECTION 3 — NOS SAVEURS
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <div class="section saveurs-section">
+    <div class="section-inner">
+
+      <span class="section-label">La sélection</span>
+      <h2 class="section-title">Six saveurs, six terroirs</h2>
+      <div class="title-ornament"></div>
+
+      <div class="saveurs-partenaires-grid">
+
+        <div class="saveur-p-card reveal">
+          <span class="saveur-p-emoji">🍋</span>
+          <p class="saveur-p-name">Citron de Menton</p>
+          <span class="saveur-p-badge">AOC</span>
+        </div>
+
+        <div class="saveur-p-card reveal reveal-delay-1">
+          <span class="saveur-p-emoji">🌸</span>
+          <p class="saveur-p-name">Fleur d'Oranger</p>
+          <span class="saveur-p-badge">Vallauris · Grasse</span>
+        </div>
+
+        <div class="saveur-p-card reveal reveal-delay-2">
+          <span class="saveur-p-emoji">🌿</span>
+          <p class="saveur-p-name">Amande de Provence</p>
+          <span class="saveur-p-badge">IGP Provence</span>
+        </div>
+
+        <div class="saveur-p-card reveal">
+          <span class="saveur-p-emoji">🌰</span>
+          <p class="saveur-p-name">Noisette du Piémont</p>
+          <span class="saveur-p-badge">IGP · Tonda Gentile</span>
+        </div>
+
+        <div class="saveur-p-card reveal reveal-delay-1">
+          <span class="saveur-p-emoji">🍬</span>
+          <p class="saveur-p-name">Vanille &amp; Rhum</p>
+          <span class="saveur-p-badge">Bourbon · Madagascar</span>
+        </div>
+
+        <div class="saveur-p-card reveal reveal-delay-2">
+          <span class="saveur-p-emoji">✨</span>
+          <p class="saveur-p-name">Nature Pure</p>
+          <span class="saveur-p-badge">La signature</span>
+        </div>
+
+      </div>
+
+      <p class="saveurs-note-p reveal">Boîte Découverte : 1 madeleine de chaque saveur · Boîte Métal : 2 madeleines de chaque saveur</p>
+
+    </div>
+  </div>
+
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       SECTION 4 — LIVRAISON
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <div class="section livraison-section">
+    <div class="section-inner">
+
+      <span class="section-label">Zone &amp; modalités</span>
+      <h2 class="section-title">Livraison directe à votre établissement</h2>
+      <div class="title-ornament"></div>
+
+      <div class="livraison-grid">
+
+        <div class="livraison-card reveal">
+          <span class="livraison-icon">🚐</span>
+          <h3 class="livraison-title">Modalités de livraison</h3>
+          <ul class="livraison-list">
+            <li><strong>Zone :</strong> Marseille à Menton — toute la PACA littorale</li>
+            <li><strong>Jours :</strong> Vendredi et Samedi</li>
+            <li><strong>Délai de commande :</strong> <em>48h à l'avance</em></li>
+            <li><strong>Fraîcheur :</strong> Préparées la veille, livrées le matin</li>
+            <li><strong>Minimum :</strong> À définir ensemble selon votre volume</li>
+            <li><strong>Planification :</strong> Commandes récurrentes hebdomadaires possibles</li>
+          </ul>
+        </div>
+
+        <div class="reveal reveal-delay-2">
+          <div class="map-wrap">
+            <iframe
+              class="map-iframe"
+              src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d622155.2931454494!2d6.099999999999994!3d43.449999999999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2sfr!4v1709900000000!5m2!1sfr!2sfr"
+              title="Zone de livraison Les Madeleines de Mireille — Marseille à Menton"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen=""
+            ></iframe>
+            <div class="map-labels">
+              <span class="map-pin">📍 Marseille</span>
+              <span class="map-zone">— Zone de livraison —</span>
+              <span class="map-pin">📍 Menton</span>
+            </div>
+          </div>
+
+          <div class="livraison-card reveal reveal-delay-3" style="margin-top: 1.5rem;">
+            <span class="livraison-icon">📦</span>
+            <h3 class="livraison-title">Commande personnalisée</h3>
+            <ul class="livraison-list">
+              <li><strong>Packaging :</strong> Boîte Craft ou Boîte Métal au choix</li>
+              <li><strong>Personnalisation :</strong> Nom de l'hôtel, message d'accueil sur demande</li>
+              <li><strong>Assortiment :</strong> Boîte Découverte (6 saveurs) ou choix libre</li>
+              <li><em>Devis sur mesure pour volumes importants</em></li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       SECTION 5 — CONTACT CTA
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <div class="contact-section">
+    <div class="section-inner">
+      <span class="contact-script">Parlons-en ensemble</span>
+      <p class="contact-sub">Un devis, une question sur nos produits, une commande à planifier — nous répondons sous 24h.</p>
+      <div class="contact-buttons">
+        <a href="mailto:lesmadeleinesdemireille@gmail.com" class="btn-primary">
+          Demander un devis
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="index.html" class="btn-secondary">
+          ← Retour au site
+        </a>
+      </div>
+      <p class="contact-info">
+        <a href="mailto:lesmadeleinesdemireille@gmail.com">lesmadeleinesdemireille@gmail.com</a>
+        &nbsp;·&nbsp;
+        <a href="https://instagram.com/lesmadeleinesdemireille" target="_blank" rel="noopener">@lesmadeleinesdemireille</a>
+      </p>
+    </div>
+  </div>
+
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       FOOTER
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <footer role="contentinfo">
+    <img src="images/medallion-logo.png" alt="Logo Les Madeleines de Mireille" class="footer-logo" width="70" height="70" loading="lazy" />
+    <span class="footer-brand">Les Madeleines de Mireille</span>
+    <a href="index.html" class="footer-back">
+      ← Retour au site principal
+    </a>
+    <p class="footer-copy">© 2025 Les Madeleines de Mireille — Côte d'Azur. Tous droits réservés.</p>
+  </footer>
+
+
+  <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+       JAVASCRIPT
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
+  <script>
+    // ── Mobile nav toggle ─────────────────────
+    const navToggle = document.getElementById('nav-toggle');
+    const navLinks  = document.getElementById('nav-links');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+      navToggle.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ── Reveal on scroll ──────────────────────
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.10, rootMargin: '0px 0px -30px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+    // ── Chargement robuste des images (même domaine, fetch+blob+cache) ──
+    const IMG_CACHE_VER = 'v5';
+    function loadImageRobust(imgEl) {
+      const src = imgEl.getAttribute('src');
+      if (!src || src.startsWith('data:') || src.startsWith('blob:') || src.startsWith('http')) return;
+      const cacheKey = 'imgblob_' + IMG_CACHE_VER + '_' + src.split('?')[0];
+      try {
+        const cached = localStorage.getItem(cacheKey);
+        if (cached) { imgEl.src = cached; return; }
+      } catch(e) {}
+      fetch(src)
+        .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); })
+        .then(function(blob) {
+          const blobUrl = URL.createObjectURL(blob);
+          const tempImg = new Image();
+          tempImg.onload = function() {
+            URL.revokeObjectURL(blobUrl);
+            try {
+              const canvas = document.createElement('canvas');
+              const maxPx = 480;
+              let w = tempImg.naturalWidth, h = tempImg.naturalHeight;
+              if (w > maxPx || h > maxPx) {
+                if (w >= h) { h = Math.round(h * maxPx / w); w = maxPx; }
+                else        { w = Math.round(w * maxPx / h); h = maxPx; }
+              }
+              canvas.width = w; canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(tempImg, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+              imgEl.src = dataUrl;
+              try { localStorage.setItem(cacheKey, dataUrl); } catch(e) {}
+            } catch(e) { imgEl.src = blobUrl; }
+          };
+          tempImg.src = blobUrl;
+        })
+        .catch(function() {});
+    }
+    window.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('img').forEach(function(img) { loadImageRobust(img); });
+    });
+  </script>
+
+</body>
+</html>

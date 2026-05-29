@@ -1,0 +1,7 @@
+node_modules/
+.claude/
+
+# Originaux lourds (conservés localement, pas dans le dépôt)
+images/*-original.jpg
+images/medallion-logo.png
+images/vanille-rhum.png

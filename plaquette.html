@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Les Madeleines de Mireille — Plaquette</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Great+Vibes&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── Variables ─── */
+    :root {
+      --terracotta: #C4956A;
+      --turquoise:  #4AADBC;
+      --gold:       #C9A84C;
+      --gold-light: #E2C97E;
+      --navy:       #1B3A6B;
+      --cream:      #FAF6EF;
+      --cream-dark: #F0E8D8;
+      --charcoal:   #2C2C2C;
+      --stone:      #9E8B74;
+
+      --ff-serif:  'Cormorant Garamond', Georgia, serif;
+      --ff-sans:   'Lato', sans-serif;
+      --ff-script: 'Great Vibes', cursive;
+
+      /* A4 : 210mm × 297mm */
+      --page-w: 210mm;
+      --page-h: 297mm;
+    }
+
+    /* ─── Reset ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { font-size: 10pt; }
+
+    body {
+      background: #d0c8bc;
+      font-family: var(--ff-sans);
+      color: var(--charcoal);
+    }
+
+    /* ─── Bouton impression (masqué à l'impression) ─── */
+    .print-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      background: var(--navy);
+      padding: 0.7rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .print-bar p {
+      color: rgba(250,246,239,0.80);
+      font-family: var(--ff-sans);
+      font-size: 0.82rem;
+    }
+
+    .print-btn {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      font-family: var(--ff-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.8rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .print-btn:hover { background: var(--gold-light); }
+
+    .print-hint {
+      color: rgba(250,246,239,0.55);
+      font-size: 0.72rem;
+    }
+
+    /* ─── Conteneur pages ─── */
+    .pages-wrapper {
+      margin-top: 52px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12mm;
+      padding: 10mm 0 20mm;
+    }
+
+    /* ─── Page A4 ─── */
+    .page {
+      width: var(--page-w);
+      min-height: var(--page-h);
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.22);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    /* ─── Ornements communs ─── */
+    .gold-line {
+      display: block;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(to right, var(--gold), var(--terracotta), var(--gold));
+    }
+
+    .gold-line-thin {
+      display: block;
+      width: 50mm;
+      height: 1.5px;
+      background: linear-gradient(to right, var(--gold), var(--terracotta));
+      margin: 3mm auto;
+    }
+
+    .section-eyebrow {
+      font-family: var(--ff-sans);
+      font-size: 6.5pt;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      display: block;
+      margin-bottom: 2mm;
+    }
+
+    .section-heading {
+      font-family: var(--ff-serif);
+      font-size: 20pt;
+      font-weight: 400;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    /* ══════════════════════════════════════════
+       PAGE 1 — COUVERTURE
+    ══════════════════════════════════════════ */
+    .page-cover {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cover-hero {
+      position: relative;
+      height: 175mm;
+      overflow: hidden;
+    }
+
+    .cover-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+    }
+
+    .cover-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(27,58,107,0.15) 0%,
+        rgba(27,58,107,0.08) 40%,
+        rgba(27,58,107,0.65) 100%
+      );
+    }
+
+    .cover-hero-text {
+      position: absolute;
+      bottom: 8mm;
+      left: 0; right: 0;
+      text-align: center;
+    }
+
+    .cover-title {
+      font-family: var(--ff-script);
+      font-size: 38pt;
+      color: #fff;
+      line-height: 1.05;
+      text-shadow: 0 2px 12px rgba(27,58,107,0.5);
+      display: block;
+    }
+
+    .cover-subtitle {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 11pt;
+      color: rgba(255,255,255,0.90);
+      letter-spacing: 0.06em;
+      margin-top: 1.5mm;
+      display: block;
+    }
+
+    .cover-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10mm;
+      padding: 8mm 14mm;
+    }
+
+    .cover-medallion {
+      flex-shrink: 0;
+      width: 52mm;
+      height: 52mm;
+    }
+
+    .cover-medallion img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .cover-intro {
+      flex: 1;
+    }
+
+    .cover-intro-title {
+      font-family: var(--ff-serif);
+      font-size: 13pt;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 2.5mm;
+    }
+
+    .cover-intro-text {
+      font-family: var(--ff-serif);
+      font-size: 9pt;
+      color: #4a3f35;
+      line-height: 1.75;
+    }
+
+    .cover-intro-text em {
+      font-style: italic;
+      color: var(--terracotta);
+    }
+
+    .cover-signature {
+      font-family: var(--ff-script);
+      font-size: 18pt;
+      color: var(--navy);
+      display: block;
+      margin-top: 3mm;
+    }
+
+    .cover-footer {
+      background: var(--navy);
+      padding: 4mm 14mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cover-footer-brand {
+      font-family: var(--ff-script);
+      font-size: 13pt;
+      color: var(--cream);
+    }
+
+    .cover-footer-info {
+      font-family: var(--ff-sans);
+      font-size: 7pt;
+      color: rgba(250,246,239,0.70);
+      text-align: right;
+      line-height: 1.6;
+    }
+
+    /* ══════════════════════════════════════════
+       PAGE 2 — L'HISTOIRE
+    ══════════════════════════════════════════ */
+    .page-histoire {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .page-histoire .page-header {
+      background: var(--navy);
+      padding: 6mm 14mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .page-header-brand {
+      font-family: var(--ff-script);
+      font-size: 15pt;
+      color: var(--cream);
+    }
+
+    .page-header-num {
+      font-family: var(--ff-sans);
+      font-size: 7pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(250,246,239,0.55);
+    }
+
+    .page-histoire .page-content {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 68mm 1fr;
+      gap: 10mm;
+      padding: 10mm 14mm;
+      align-items: start;
+    }
+
+    .histoire-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4mm;
+    }
+
+    .histoire-logo-wrap img {
+      width: 62mm;
+      height: 62mm;
+      object-fit: contain;
+    }
+
+    .histoire-logo-caption {
+      font-family: var(--ff-sans);
+      font-size: 6.5pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--stone);
+      text-align: center;
+    }
+
+    .histoire-text {}
+
+    .histoire-accroche-pl {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 10pt;
+      color: var(--stone);
+      margin-bottom: 4mm;
+    }
+
+    .histoire-para {
+      font-family: var(--ff-serif);
+      font-size: 9.5pt;
+      color: #4a3f35;
+      line-height: 1.80;
+      margin-bottom: 3.5mm;
+    }
+
+    .histoire-para-indent {
+      font-family: var(--ff-serif);
+      font-size: 9.5pt;
+      color: #4a3f35;
+      line-height: 1.80;
+      padding-left: 6mm;
+    }
+
+    .histoire-finale-pl {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 10.5pt;
+      color: var(--navy);
+      font-weight: 500;
+      margin-top: 4mm;
+      margin-bottom: 2mm;
+    }
+
+    .histoire-sig {
+      font-family: var(--ff-script);
+      font-size: 16pt;
+      color: var(--navy);
+      display: block;
+      margin-top: 2mm;
+    }
+
+    .page-footer-band {
+      background: linear-gradient(to right, var(--gold), var(--terracotta));
+      height: 2.5mm;
+    }
+
+    /* ══════════════════════════════════════════
+       PAGE 3 — NOS SAVEURS
+    ══════════════════════════════════════════ */
+    .page-saveurs .page-content {
+      padding: 9mm 14mm;
+    }
+
+    .saveurs-header {
+      text-align: center;
+      margin-bottom: 6mm;
+    }
+
+    .saveurs-sub {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 9pt;
+      color: var(--stone);
+      margin-top: 1.5mm;
+    }
+
+    .saveurs-grid-pl {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4mm;
+      margin-bottom: 5mm;
+    }
+
+    .saveur-card-pl {
+      border: 1px solid rgba(196,149,106,0.30);
+      padding: 5mm 4mm;
+      text-align: center;
+      background: #fff;
+      position: relative;
+    }
+
+    .saveur-card-pl::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--gold), var(--terracotta));
+    }
+
+    .saveur-card-emoji {
+      font-size: 18pt;
+      line-height: 1;
+      display: block;
+      margin-bottom: 2mm;
+    }
+
+    .saveur-card-img-pl {
+      width: 22mm;
+      height: 16mm;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 2mm;
+    }
+
+    .saveur-card-name {
+      font-family: var(--ff-serif);
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 1mm;
+      line-height: 1.2;
+    }
+
+    .saveur-card-badge {
+      display: inline-block;
+      font-family: var(--ff-sans);
+      font-size: 5.5pt;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.5mm 2mm;
+      margin-bottom: 1.5mm;
+    }
+
+    .saveur-card-desc {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 8pt;
+      color: var(--stone);
+      line-height: 1.45;
+    }
+
+    .saveurs-note-pl {
+      text-align: center;
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 8pt;
+      color: var(--stone);
+      padding: 3mm;
+      border-top: 1px solid rgba(196,149,106,0.25);
+    }
+
+    /* ══════════════════════════════════════════
+       PAGE 4 — NOS ENGAGEMENTS
+    ══════════════════════════════════════════ */
+    .page-engagements {
+      background: var(--navy);
+    }
+
+    .page-engagements .page-header {
+      background: rgba(0,0,0,0.20);
+      padding: 6mm 14mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(201,168,76,0.25);
+    }
+
+    .page-engagements .page-content {
+      padding: 8mm 14mm;
+    }
+
+    .eng-header-pl {
+      text-align: center;
+      margin-bottom: 6mm;
+    }
+
+    .eng-header-pl .section-eyebrow { color: var(--gold-light); }
+
+    .eng-header-pl .section-heading { color: var(--cream); font-size: 18pt; }
+
+    .eng-subtitle-pl {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 8.5pt;
+      color: rgba(250,246,239,0.65);
+      text-align: center;
+      margin-top: 1.5mm;
+    }
+
+    .eng-grid-pl {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3.5mm;
+      margin-bottom: 5mm;
+    }
+
+    .eng-card-pl {
+      border: 1px solid rgba(201,168,76,0.25);
+      background: rgba(250,246,239,0.05);
+      padding: 4.5mm 3.5mm;
+      text-align: center;
+    }
+
+    .eng-card-icon-pl {
+      font-size: 16pt;
+      display: block;
+      margin-bottom: 2mm;
+      line-height: 1;
+    }
+
+    .eng-card-img-pl {
+      width: 18mm;
+      height: 12mm;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 2mm;
+    }
+
+    .eng-card-name-pl {
+      font-family: var(--ff-serif);
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 1.2mm;
+      line-height: 1.25;
+    }
+
+    .eng-card-desc-pl {
+      font-family: var(--ff-sans);
+      font-size: 7pt;
+      color: rgba(250,246,239,0.60);
+      line-height: 1.45;
+    }
+
+    .eng-mention-pl {
+      text-align: center;
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 9.5pt;
+      color: rgba(250,246,239,0.55);
+      margin-top: 2mm;
+      padding-top: 4mm;
+      border-top: 1px solid rgba(201,168,76,0.20);
+    }
+
+    /* ══════════════════════════════════════════
+       PAGE 5 — OÙ NOUS TROUVER + FOOTER
+    ══════════════════════════════════════════ */
+    .page-trouver .page-content {
+      padding: 9mm 14mm;
+    }
+
+    .trouver-header-pl {
+      text-align: center;
+      margin-bottom: 7mm;
+    }
+
+    .trouver-grid-pl {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6mm;
+      margin-bottom: 8mm;
+    }
+
+    .trouver-card-pl {
+      background: #fff;
+      border: 1px solid rgba(196,149,106,0.22);
+      padding: 6mm 5.5mm;
+      position: relative;
+    }
+
+    .trouver-card-pl::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--gold), var(--terracotta));
+    }
+
+    .trouver-card-icon-pl {
+      font-size: 16pt;
+      display: block;
+      margin-bottom: 2.5mm;
+    }
+
+    .trouver-card-label-pl {
+      font-family: var(--ff-sans);
+      font-size: 6pt;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 1mm;
+    }
+
+    .trouver-card-title-pl {
+      font-family: var(--ff-serif);
+      font-size: 12pt;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 2.5mm;
+    }
+
+    .trouver-card-body-pl {
+      font-family: var(--ff-serif);
+      font-size: 8.5pt;
+      color: #5a4e42;
+      line-height: 1.75;
+    }
+
+    .trouver-card-body-pl strong { color: var(--navy); font-weight: 700; }
+    .trouver-card-body-pl em { font-style: italic; color: var(--terracotta); }
+
+    .trouver-card-link-pl {
+      display: inline-block;
+      margin-top: 2mm;
+      font-family: var(--ff-sans);
+      font-size: 7pt;
+      letter-spacing: 0.10em;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(201,168,76,0.4);
+    }
+
+    /* ─── Encadré final ─── */
+    .final-box {
+      background: var(--navy);
+      padding: 6mm 8mm;
+      display: flex;
+      align-items: center;
+      gap: 8mm;
+      margin-bottom: 6mm;
+    }
+
+    .final-logo {
+      width: 24mm;
+      height: 24mm;
+      object-fit: contain;
+      flex-shrink: 0;
+      border-radius: 50%;
+    }
+
+    .final-text { flex: 1; }
+
+    .final-brand {
+      font-family: var(--ff-script);
+      font-size: 18pt;
+      color: var(--cream);
+      display: block;
+      margin-bottom: 1mm;
+    }
+
+    .final-tagline {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 8.5pt;
+      color: rgba(250,246,239,0.70);
+      line-height: 1.6;
+    }
+
+    .final-contact {
+      font-family: var(--ff-sans);
+      font-size: 7.5pt;
+      color: var(--gold-light);
+      margin-top: 2mm;
+      line-height: 1.7;
+    }
+
+    /* ─── Pied page commun ─── */
+    .page-footer {
+      background: var(--navy);
+      padding: 2.5mm 14mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .page-footer span {
+      font-family: var(--ff-sans);
+      font-size: 6.5pt;
+      color: rgba(250,246,239,0.45);
+      letter-spacing: 0.08em;
+    }
+
+    .page-footer .footer-gold-dot {
+      color: var(--gold);
+    }
+
+    /* ══════════════════════════════════════════
+       PRINT RULES
+    ══════════════════════════════════════════ */
+    @media print {
+      body { background: none; }
+      .print-bar { display: none; }
+      .pages-wrapper {
+        margin-top: 0;
+        padding: 0;
+        gap: 0;
+      }
+      .page {
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+        margin: 0;
+      }
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Barre impression ───────────────────── -->
+  <div class="print-bar">
+    <p>Plaquette <strong>Les Madeleines de Mireille</strong> — 5 pages A4</p>
+    <button class="print-btn" onclick="window.print()">⎙ Imprimer / Enregistrer en PDF</button>
+    <span class="print-hint">Chrome recommandé · Sans marges · Format A4</span>
+  </div>
+
+  <div class="pages-wrapper">
+
+  <!-- ════════════════════════════════════════
+       PAGE 1 — COUVERTURE
+  ════════════════════════════════════════ -->
+  <div class="page page-cover">
+    <span class="gold-line"></span>
+
+    <!-- Image poster -->
+    <div class="cover-hero">
+      <img src="images/hero-poster.jpg" alt="Mireille dans sa cuisine provençale" />
+      <div class="cover-hero-overlay"></div>
+      <div class="cover-hero-text">
+        <span class="cover-title">Les Madeleines<br>de Mireille</span>
+        <span class="cover-subtitle">Madeleines artisanales — Nice, Côte d'Azur</span>
+      </div>
+    </div>
+
+    <!-- Corps couverture -->
+    <div class="cover-body">
+      <div class="cover-medallion">
+        <img src="images/medallion-logo.png" alt="Médaillon Mireille" />
+      </div>
+      <div class="cover-intro">
+        <span class="section-eyebrow">Notre histoire</span>
+        <p class="cover-intro-title">Une histoire vraie</p>
+        <div class="gold-line-thin" style="margin:2mm 0 3mm;"></div>
+        <p class="cover-intro-text">
+          Mireille, c'est notre mère — à mon frère Vincent et à moi.<br>
+          Mireille, c'est la grand-mère de nos enfants.<br>
+          Mireille, c'est une ancienne professeure de cuisine<br>
+          qui apprenait à faire des madeleines à ses élèves.<br><br>
+          <em>Alors&nbsp;? Elles sont bonnes, ces madeleines&nbsp;?</em>
+        </p>
+        <span class="cover-signature">— Mireille</span>
+      </div>
+    </div>
+
+    <span class="gold-line"></span>
+
+    <!-- Footer couverture -->
+    <div class="cover-footer">
+      <span class="cover-footer-brand">Les Madeleines de Mireille</span>
+      <div class="cover-footer-info">
+        Cours Saleya, Vieux-Nice · Vendredi & Samedi matin<br>
+        contact@madeleinesmireille.fr · @lesmadeleinesdemireille
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════
+       PAGE 2 — L'HISTOIRE DE MIREILLE
+  ════════════════════════════════════════ -->
+  <div class="page page-histoire">
+    <span class="gold-line"></span>
+
+    <div class="page-header">
+      <span class="page-header-brand">Les Madeleines de Mireille</span>
+      <span class="page-header-num">L'Histoire · Page 2 / 5</span>
+    </div>
+
+    <div class="page-content">
+
+      <!-- Logo -->
+      <div class="histoire-logo-wrap">
+        <img src="images/medallion-logo.png" alt="Logo Mireille" />
+        <div class="gold-line-thin"></div>
+        <span class="histoire-logo-caption">Nice · Côte d'Azur</span>
+      </div>
+
+      <!-- Texte -->
+      <div class="histoire-text">
+        <span class="section-eyebrow">Notre histoire</span>
+        <h2 class="section-heading">Une histoire vraie</h2>
+        <div class="gold-line-thin" style="margin: 2.5mm 0 4mm;"></div>
+
+        <p class="histoire-accroche-pl"><em>Oh, c'est qui cette Mireille ?</em></p>
+
+        <p class="histoire-para">
+          Mireille, c'est notre mère — à mon frère Vincent et à moi.<br>
+          Mireille, c'est la grand-mère de nos enfants.<br>
+          Mireille, c'est une ancienne professeure de cuisine qui apprenait à faire des madeleines à ses élèves.
+        </p>
+
+        <p class="histoire-para">
+          Mireille, c'est cette maman qui préparait le goûter du mercredi après-midi, pour qu'on fasse une pause dans nos jeux avec les copains.<br>
+          Mireille, c'est cette odeur de madeleine qui embaumait la maison, débordait dans la rue, et finissait par attirer le voisin.<br>
+          Mireille, c'est des recettes écrites à la main dans un petit cahier, avec des titres tracés au normographe.
+        </p>
+
+        <p class="histoire-para">
+          Mireille, c'est les vacances à enfiler un tablier trop grand, à monter sur un tabouret pour être à la hauteur du saladier.
+        </p>
+
+        <p class="histoire-para-indent">
+          C'est tremper le doigt dans la pâte.<br>
+          C'est lécher la cuillère sous le regard paternel complice d'Alain.<br>
+          C'est attendre la cuisson en allant faire un tour de vélo.<br>
+          C'est le droit d'y goûter — si on s'est lavé les mains.
+        </p>
+
+        <p class="histoire-para" style="margin-top:3mm;">
+          Mireille, c'est un sourire sur un visage qui te demande doucement :
+        </p>
+
+        <p class="histoire-finale-pl"><em>Alors ? Elles sont bonnes, ces madeleines ?</em></p>
+        <span class="histoire-sig">— Mireille</span>
+      </div>
+
+    </div>
+
+    <div class="page-footer-band"></div>
+    <div class="page-footer">
+      <span>Les Madeleines de Mireille — Nice, Côte d'Azur</span>
+      <span class="footer-gold-dot">◆</span>
+      <span>contact@madeleinesmireille.fr</span>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════
+       PAGE 3 — NOS SAVEURS
+  ════════════════════════════════════════ -->
+  <div class="page page-saveurs">
+    <span class="gold-line"></span>
+
+    <div class="page-header" style="background:var(--navy); padding:6mm 14mm; display:flex; align-items:center; justify-content:space-between;">
+      <span class="page-header-brand">Les Madeleines de Mireille</span>
+      <span class="page-header-num">Nos Saveurs · Page 3 / 5</span>
+    </div>
+
+    <div class="page-content">
+      <div class="saveurs-header">
+        <span class="section-eyebrow">La sélection du moment</span>
+        <h2 class="section-heading">La Boîte Découverte — 6 Saveurs</h2>
+        <div class="gold-line-thin"></div>
+        <p class="saveurs-sub">Six madeleines, six terroirs, une seule conviction : la qualité du geste.</p>
+      </div>
+
+      <div class="saveurs-grid-pl">
+
+        <!-- Carte 1 -->
+        <div class="saveur-card-pl">
+          <span class="saveur-card-emoji">🍋</span>
+          <p class="saveur-card-name">Nature — Citron de Menton</p>
+          <span class="saveur-card-badge">AOC</span>
+          <p class="saveur-card-desc">La recette originale.<br>Zeste frais, beurre noisette.</p>
+        </div>
+
+        <!-- Carte 2 -->
+        <div class="saveur-card-pl">
+          <span class="saveur-card-emoji">🌸</span>
+          <p class="saveur-card-name">Fleur d'Oranger</p>
+          <span class="saveur-card-badge">Grasse · Vallauris</span>
+          <p class="saveur-card-desc">Distillée à Vallauris,<br>à deux pas de Grasse.</p>
+        </div>
+
+        <!-- Carte 3 -->
+        <div class="saveur-card-pl">
+          <img src="images/amande-provence.png?v=3" alt="Amande de Provence" class="saveur-card-img-pl" />
+          <p class="saveur-card-name">Amande de Provence</p>
+          <span class="saveur-card-badge">IGP Provence</span>
+          <p class="saveur-card-desc">IGP Provence.<br>Douce et profonde.</p>
+        </div>
+
+        <!-- Carte 4 -->
+        <div class="saveur-card-pl">
+          <span class="saveur-card-emoji">🌰</span>
+          <p class="saveur-card-name">Noisette du Piémont</p>
+          <span class="saveur-card-badge">IGP · Tonda Gentile</span>
+          <p class="saveur-card-desc">La meilleure noisette<br>du monde.</p>
+        </div>
+
+        <!-- Carte 5 -->
+        <div class="saveur-card-pl">
+          <img src="images/vanille-rhum.png?v=2" alt="Gousses de vanille" class="saveur-card-img-pl" />
+          <p class="saveur-card-name">Vanille & Rhum</p>
+          <span class="saveur-card-badge">Bourbon · Madagascar</span>
+          <p class="saveur-card-desc">Bourbon de Madagascar.<br>Rhum Bielle, Marie-Galante.</p>
+        </div>
+
+        <!-- Carte 6 -->
+        <div class="saveur-card-pl">
+          <span class="saveur-card-emoji">🌿</span>
+          <p class="saveur-card-name">Nature Pure</p>
+          <span class="saveur-card-badge">La signature</span>
+          <p class="saveur-card-desc">La signature.<br>Quatre ingrédients. Rien de plus.</p>
+        </div>
+
+      </div>
+
+      <p class="saveurs-note-pl">
+        Toutes nos madeleines sont préparées la veille pour le lendemain. Sans conservateurs, sans additifs.
+      </p>
+    </div>
+
+    <div class="page-footer-band"></div>
+    <div class="page-footer">
+      <span>Les Madeleines de Mireille — Nice, Côte d'Azur</span>
+      <span class="footer-gold-dot">◆</span>
+      <span>contact@madeleinesmireille.fr</span>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════
+       PAGE 4 — NOS ENGAGEMENTS
+  ════════════════════════════════════════ -->
+  <div class="page page-engagements">
+    <span class="gold-line"></span>
+
+    <div class="page-header">
+      <span class="page-header-brand">Les Madeleines de Mireille</span>
+      <span class="page-header-num">Nos Engagements · Page 4 / 5</span>
+    </div>
+
+    <div class="page-content">
+
+      <div class="eng-header-pl">
+        <span class="section-eyebrow">Sourcing &amp; qualité</span>
+        <h2 class="section-heading">Des ingrédients qui ont une histoire</h2>
+        <div class="gold-line-thin" style="background:linear-gradient(to right,var(--gold),var(--turquoise));"></div>
+        <p class="eng-subtitle-pl">Chaque ingrédient est choisi à la source, avec soin et conviction.</p>
+      </div>
+
+      <div class="eng-grid-pl">
+
+        <div class="eng-card-pl">
+          <span class="eng-card-icon-pl">🧈</span>
+          <p class="eng-card-name-pl">Beurre baratte AOP Isigny</p>
+          <p class="eng-card-desc-pl">Coopérative Isigny Sainte-Mère, Normandie. Fondant, lacté, irremplaçable.</p>
+        </div>
+
+        <div class="eng-card-pl">
+          <span class="eng-card-icon-pl">🍋</span>
+          <p class="eng-card-name-pl">Citron de Menton AOC</p>
+          <p class="eng-card-desc-pl">Maison Gannac, Menton. Le seul citron protégé de France.</p>
+        </div>
+
+        <div class="eng-card-pl">
+          <span class="eng-card-icon-pl">🍯</span>
+          <p class="eng-card-name-pl">Miel artisan des Alpes-Maritimes</p>
+          <p class="eng-card-desc-pl">Miel06 — Anthony Lucas, Vence. Récolté à 30 km de Nice.</p>
+        </div>
+
+        <div class="eng-card-pl">
+          <span class="eng-card-icon-pl">🥚</span>
+          <p class="eng-card-name-pl">Œufs plein air PACA</p>
+          <p class="eng-card-desc-pl">La Plume Blanche, Vence. Élevages en liberté, jaune profond.</p>
+        </div>
+
+        <div class="eng-card-pl">
+          <span class="eng-card-icon-pl">🌸</span>
+          <p class="eng-card-name-pl">Fleur d'oranger</p>
+          <p class="eng-card-desc-pl">Coopérative Nérolium, Vallauris. Distillation traditionnelle grassoise.</p>
+        </div>
+
+        <div class="eng-card-pl">
+          <img src="images/amande-provence.png?v=3" alt="Amande" class="eng-card-img-pl" />
+          <p class="eng-card-name-pl">Amande de Provence</p>
+          <p class="eng-card-desc-pl">L'Amandelier — Calvière, Provence. IGP en cours. Douce et lactée.</p>
+        </div>
+
+        <div class="eng-card-pl">
+          <span class="eng-card-icon-pl">🌰</span>
+          <p class="eng-card-name-pl">Noisette du Piémont IGP</p>
+          <p class="eng-card-desc-pl">Sélection Pariani, Langhe. Tonda Gentile, la meilleure du monde.</p>
+        </div>
+
+        <div class="eng-card-pl">
+          <img src="images/vanille-rhum.png?v=2" alt="Vanille" class="eng-card-img-pl" />
+          <p class="eng-card-name-pl">Vanille Bourbon de Madagascar</p>
+          <p class="eng-card-desc-pl">Alsace Vanille, filière directe. 200 composés aromatiques.</p>
+        </div>
+
+        <div class="eng-card-pl">
+          <img src="images/canne-sucre.png?v=2" alt="Canne à sucre" class="eng-card-img-pl" />
+          <p class="eng-card-name-pl">Rhum Bielle — Marie-Galante</p>
+          <p class="eng-card-desc-pl">Distillerie Bielle, Guadeloupe. AOC Rhum Agricole, depuis 1769.</p>
+        </div>
+
+      </div>
+
+      <p class="eng-mention-pl">
+        « Parce que Mireille ne transigea jamais sur la qualité. »
+      </p>
+
+    </div>
+
+    <div style="background:linear-gradient(to right,var(--gold),var(--terquoise),var(--gold));height:2.5mm;"></div>
+    <div class="page-footer" style="background:rgba(0,0,0,0.25);">
+      <span>Les Madeleines de Mireille — Nice, Côte d'Azur</span>
+      <span class="footer-gold-dot">◆</span>
+      <span>contact@madeleinesmireille.fr</span>
+    </div>
+  </div>
+
+
+  <!-- ════════════════════════════════════════
+       PAGE 5 — OÙ NOUS TROUVER & CONTACT
+  ════════════════════════════════════════ -->
+  <div class="page page-trouver">
+    <span class="gold-line"></span>
+
+    <div class="page-header" style="background:var(--navy); padding:6mm 14mm; display:flex; align-items:center; justify-content:space-between;">
+      <span class="page-header-brand">Les Madeleines de Mireille</span>
+      <span class="page-header-num">Nous Trouver · Page 5 / 5</span>
+    </div>
+
+    <div class="page-content">
+
+      <div class="trouver-header-pl">
+        <span class="section-eyebrow">En personne &amp; en livraison</span>
+        <h2 class="section-heading">Retrouvez-nous</h2>
+        <div class="gold-line-thin"></div>
+      </div>
+
+      <div class="trouver-grid-pl">
+
+        <div class="trouver-card-pl">
+          <span class="trouver-card-icon-pl">🏪</span>
+          <span class="trouver-card-label-pl">Sur les marchés</span>
+          <p class="trouver-card-title-pl">Marchés de Nice</p>
+          <div class="trouver-card-body-pl">
+            <strong>Cours Saleya, Vieux-Nice</strong><br>
+            Vendredi et Samedi matin<br>
+            À partir de 8h<br>
+            <em>Les madeleines arrivent chaudes</em>
+          </div>
+        </div>
+
+        <div class="trouver-card-pl">
+          <span class="trouver-card-icon-pl">✉️</span>
+          <span class="trouver-card-label-pl">Commandes &amp; livraisons</span>
+          <p class="trouver-card-title-pl">Particuliers &amp; Hôtels</p>
+          <div class="trouver-card-body-pl">
+            Commandes particuliers et professionnels<br>
+            <strong>Livraison Nice — Menton — Monaco</strong><br>
+            <em>Coffrets cadeaux sur mesure</em><br><br>
+            <a href="mailto:contact@madeleinesmireille.fr" class="trouver-card-link-pl">
+              contact@madeleinesmireille.fr
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Encadré final -->
+      <div class="final-box">
+        <img src="images/medallion-logo.png" alt="Logo" class="final-logo" />
+        <div class="final-text">
+          <span class="final-brand">Les Madeleines de Mireille</span>
+          <p class="final-tagline">
+            Madeleines artisanales préparées à la main à Nice, Côte d'Azur.<br>
+            Ingrédients d'exception, recettes transmises de génération en génération.
+          </p>
+          <p class="final-contact">
+            📍 Cours Saleya, Vieux-Nice &nbsp;·&nbsp;
+            📧 contact@madeleinesmireille.fr &nbsp;·&nbsp;
+            📷 @lesmadeleinesdemireille
+          </p>
+        </div>
+      </div>
+
+      <!-- Citation finale -->
+      <div style="text-align:center; padding:4mm 10mm; border:1px solid rgba(196,149,106,0.30);">
+        <p style="font-family:var(--ff-serif); font-style:italic; font-size:10pt; color:var(--navy); line-height:1.7;">
+          « Parce que la madeleine ne ment jamais.<br>
+          Si elle est bonne, c'est parce que tout ce qu'on y a mis était vrai. »
+        </p>
+        <span style="font-family:var(--ff-script); font-size:15pt; color:var(--terracotta); display:block; margin-top:2mm;">— Mireille</span>
+      </div>
+
+    </div>
+
+    <div class="page-footer-band"></div>
+    <div class="page-footer">
+      <span>© Les Madeleines de Mireille — Nice, Côte d'Azur</span>
+      <span class="footer-gold-dot">◆</span>
+      <span>@lesmadeleinesdemireille</span>
+    </div>
+  </div>
+
+  </div><!-- /pages-wrapper -->
+
+</body>
+</html>
